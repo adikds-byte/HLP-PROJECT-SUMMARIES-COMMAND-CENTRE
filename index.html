@@ -2433,6 +2433,36 @@ html.light .miTextarea{background:#ffffff;color:#0f172a}
 }
 </style>
 
+<style id="geologist_btn_css">
+header.top #btnGeologist{
+  text-decoration:none;
+  border-color:rgba(16,185,129,.55);
+  background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(14,165,233,.16));
+  color:#d1fae5;
+  gap:6px;
+}
+header.top #btnGeologist:hover{
+  border-color:rgba(52,211,153,.85);
+  background:linear-gradient(135deg,rgba(16,185,129,.34),rgba(14,165,233,.26));
+  color:#ffffff;
+}
+header.top #btnGeologist svg{
+  width:14px;
+  height:14px;
+  flex-shrink:0;
+}
+html.light header.top #btnGeologist{
+  border-color:rgba(5,150,105,.55);
+  background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(14,165,233,.12));
+  color:#065f46;
+}
+html.light header.top #btnGeologist:hover{
+  border-color:rgba(5,150,105,.85);
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(14,165,233,.20));
+  color:#064e3b;
+}
+</style>
+
 <style id="dev_modal_walker_css">
 #devOv .devCard{width:min(760px,95vw);padding:20px;border-radius:18px;border:1px solid var(--line2);
   background:linear-gradient(165deg,rgba(8,28,44,.98),rgba(4,14,24,.99));box-shadow:0 32px 90px rgba(0,0,0,.72)}
@@ -2632,6 +2662,7 @@ nav.nav .nb,
       <button class="tbtn prim" id="btnWordTop" type="button">&#128196; Ekspor Word</button>
       <button class="tbtn" id="btnHelp" type="button" title="Buka Help System & Panduan (H / ?)">&#10067; Help System</button>
       <button id="secChip" type="button" title="Cyber Guard HUD — Anti-Hacker (Ctrl+U, F12, Anti-Copy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4.5"/></svg><span>Cyber Guard</span><span class="dot"></span><b id="secChipN">0</b></button>
+      <a class="tbtn" id="btnGeologist" href="https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/" target="_blank" rel="noopener noreferrer" title="Buka Geologi Command Centre di Tab Baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 9 8l4 6 3-4 5 9H3Z"/><path d="M7.5 14h9"/></svg>Geologist</a>
       <button class="tbtn" id="btnDev" type="button">&#128187; Programmer</button>
       <div id="hClock"><b>--:--:--</b><i>Memuat waktu WIB &amp; Hijriyah…</i></div>
     </div>
