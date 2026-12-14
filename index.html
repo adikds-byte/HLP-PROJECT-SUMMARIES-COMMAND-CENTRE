@@ -2456,6 +2456,39 @@ html.light #devOv .devCard{background:#ffffff;color:#0f172a}
   .devWalkStage{height:240px;max-width:260px;width:100%;margin:0 auto}
 }
 </style>
+
+<style id="nav_center_responsive_css">
+/* Center-align second header panel (nav tabs 01-12) across laptop, tablet & smartphone */
+nav.nav .navin,
+#navTabs{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  gap:6px 6px !important;
+  margin:0 auto !important;
+  max-width:1440px;
+}
+nav.nav .nb,
+#navTabs .nb{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  white-space:nowrap;
+}
+@media (max-width:1024px){
+  nav.nav .navin,
+  #navTabs{padding:7px 10px !important;gap:5px !important}
+  nav.nav .nb{font-size:11px !important;padding:6px 10px !important}
+}
+@media (max-width:640px){
+  nav.nav .navin,
+  #navTabs{padding:6px 8px !important;gap:4px !important}
+  nav.nav .nb{font-size:10px !important;padding:5px 8px !important;white-space:normal !important;line-height:1.2 !important}
+}
+</style>
 </head>
 <body>
 
