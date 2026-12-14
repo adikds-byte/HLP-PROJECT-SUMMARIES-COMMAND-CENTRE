@@ -2622,6 +2622,25 @@ nav.nav .nb,
 #guardOv.gAuthLocked #gAuthGate{pointer-events:auto !important}
 #gAuthGate input, #gAuthGate button{pointer-events:auto !important}
 </style>
+
+<style id="mp_guard_harmony_css">
+/* Proteksi UX Play Music agar klik lagu tidak memicu seleksi teks / drag gambar */
+#musicOv, #mpMini, #mpDock, #mpGuideOv {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#musicOv input, #musicOv textarea, #musicOv .mpLyBody {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+#musicOv .mpItem, #musicOv .mpItem *, #musicOv .th, #mpPosterImg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+</style>
 </head>
 <body>
 
@@ -9051,12 +9070,15 @@ function renderList(){
       var row=document.createElement('div');
       row.className='mpItem'+(i===MP.idx?' on':'');
       var thumb = (t.type==='yt' && t.vid)
-        ? '<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+t.vid+'/default.jpg">'
+        ? '<img class="th" loading="lazy" draggable="false" alt="" src="https://i.ytimg.com/vi/'+t.vid+'/default.jpg">'
         : '<span class="th local">&#9835;</span>';
       row.innerHTML='<span class="n">'+(i+1)+'</span>'+ thumb +
         '<span class="t">'+String(t.title||'').replace(/[<>]/g,'')+'</span>'+
         '<span class="b '+(t.type==='yt'?'yt':'')+'">'+(t.type==='yt'?'YT':'LOKAL')+'</span>'+
         '<button class="x" type="button" aria-label="Hapus">&#10005;</button>';
+      row.addEventListener('mousedown',function(ev){
+        if(ev.button===0) ev.preventDefault();
+      });
       row.addEventListener('click',function(ev){
         if(ev.target && ev.target.classList.contains('x')) return;
         playIndex(i);
@@ -10934,19 +10956,27 @@ function updateRainTarp(val){
     return true;
   }
 
+  function asEl(t){
+    if (!t) return null;
+    return t.nodeType === 3 ? t.parentElement : t;
+  }
   function isTyping(t){
-    t = t || document.activeElement;
+    t = asEl(t) || document.activeElement;
     if (!t || !t.tagName) return false;
     var tag = t.tagName.toLowerCase();
     return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable === true;
   }
   function inChat(t){
+    t = asEl(t);
     return !!(t && t.closest && t.closest('#chatWrap, #chatOv, #tab-chat'));
   }
   function inMusic(t){
-    return !!(t && t.closest && t.closest('#musicOv, #mpDock, #mpMini, #mpGuideOv, #musicFab'));
+    if (document.body.classList.contains('mpOpen')) return true;
+    t = asEl(t);
+    return !!(t && t.closest && t.closest('#musicOv, #mpDock, #mpMini, #mpGuideOv, #musicFab, .mpItem, .mpList, .mpPanel, .mpStage'));
   }
   function inInteractiveUi(t){
+    t = asEl(t);
     return inMusic(t) || inChat(t) || !!(t && t.closest && t.closest('#miOv, #tab-sl input, #tab-sl button, .mpRow, .mpPl, .mpItem, .mpList, button, input, select, textarea, [role="slider"]'));
   }
 
@@ -11031,6 +11061,7 @@ function updateRainTarp(val){
   /* radar DevTools */
   setInterval(function(){
     if (!SEC.cfg.devtools) return;
+    if (document.body.classList.contains('mpOpen') || document.fullscreenElement) return;
     if (!window.outerWidth || !window.outerHeight) return;
     if (window.innerWidth < 780) return;
     var dw = Math.abs(window.outerWidth - window.innerWidth);
