@@ -5392,47 +5392,65 @@ function slFkPanel(g,w,h,pad,ST){
     if(L){ push('Bishop OBE',L.FO,1.20); push('Bishop MDE',L.FM,1.10); }
   }
   const col=v=>v>=1?ST.c:(v>=0.92?'#f59e0b':'#ef4444');
-  const pw=compact?126:196, rh=compact?0:15;
-  const ph=compact?44:(30+rows.length*rh);
-  let px=w-pw-8, py=pad.t+2;
+  const pw=compact?138:226, rh=compact?0:16.5;
+  const ph=compact?46:(50+rows.length*rh+8);
+  let px=w-pw-10, py=pad.t+2;
   if(py+ph>h-30) py=Math.max(4,h-30-ph);
   g.save();
   g.fillStyle=T.chipBg;
-  g.beginPath(); g.roundRect?g.roundRect(px,py,pw,ph,8):g.rect(px,py,pw,ph); g.fill();
-  g.strokeStyle=ST.c; g.lineWidth=1.2; g.stroke();
+  g.beginPath(); g.roundRect?g.roundRect(px,py,pw,ph,9):g.rect(px,py,pw,ph); g.fill();
+  g.strokeStyle=ST.c; g.lineWidth=1.25; g.stroke();
   if(compact){
     g.fillStyle=T.mut; g.font='700 7.6px Inter,sans-serif';
-    g.fillText('F BISHOP (STATIK)',px+8,py+13);
+    g.fillText('F BISHOP (STATIK)',px+9,py+14);
     g.fillStyle=ST.c; g.font='900 15px Inter,sans-serif';
-    g.fillText(slN(a.Fb),px+8,py+32);
+    g.fillText(slN(a.Fb),px+9,py+34);
     g.font='800 8.4px Inter,sans-serif';
     const tw=g.measureText(ST.lab).width;
-    g.fillText(ST.lab,px+pw-tw-8,py+32);
+    g.fillText(ST.lab,px+pw-tw-9,py+34);
   } else {
-    g.fillStyle=T.inkSoft; g.font='800 8px Inter,sans-serif';
-    g.fillText('FAKTOR KEAMANAN',px+9,py+13);
+    g.fillStyle=T.inkSoft; g.font='800 8.5px Inter,sans-serif';
+    g.fillText('FAKTOR KEAMANAN',px+11,py+15);
     g.strokeStyle=T.axisSoft; g.lineWidth=1;
-    g.beginPath(); g.moveTo(px+9,py+17); g.lineTo(px+pw-9,py+17); g.stroke();
+    g.beginPath(); g.moveTo(px+11,py+20); g.lineTo(px+pw-11,py+20); g.stroke();
+
+    // Ukur lebar angka besar DENGAN font 17px agar tidak bertumpuk dengan label
+    const fkTxt=slN(a.Fb);
     g.fillStyle=ST.c; g.font='900 17px Inter,sans-serif';
-    g.fillText(slN(a.Fb),px+9,py+36);
-    g.font='800 9px Inter,sans-serif';
+    const fkW=g.measureText(fkTxt).width;
+    g.fillText(fkTxt,px+11,py+39);
+
+    g.fillStyle=T.mut; g.font='600 7.8px Inter,sans-serif';
+    g.fillText('Bishop · batas 1,50',px+11+fkW+8,py+38);
+
+    g.fillStyle=ST.c; g.font='800 9px Inter,sans-serif';
     const vw=g.measureText(ST.lab).width;
-    g.fillText(ST.lab,px+pw-vw-9,py+36);
-    g.fillStyle=T.mut; g.font='600 7.6px Inter,sans-serif';
-    g.fillText('Bishop · batas 1,50',px+9+g.measureText(slN(a.Fb)).width+6,py+36);
+    g.fillText(ST.lab,px+pw-vw-11,py+38);
+
+    g.strokeStyle=T.axisSoft; g.lineWidth=0.7;
+    g.beginPath(); g.moveTo(px+11,py+45); g.lineTo(px+pw-11,py+45); g.stroke();
+
     rows.forEach((r,i)=>{
-      const yy=py+52+i*rh;
+      const yy=py+59+i*rh;
       const cc=col(r.v/r.lim);
-      g.fillStyle=T.inkSoft; g.font='600 8.4px Inter,sans-serif';
-      g.fillText(r.lab,px+9,yy);
-      g.fillStyle=cc; g.font='800 9px Inter,sans-serif';
+      g.fillStyle=T.inkSoft; g.font='600 8.5px Inter,sans-serif';
+      g.fillText(r.lab,px+11,yy);
+
+      const dotX=px+pw-14;
+      const limTxt='≥'+r.lim.toFixed(2).replace('.',',');
+      g.fillStyle=T.mut; g.font='600 7.6px Inter,sans-serif';
+      const limW=g.measureText(limTxt).width;
+      const limX=dotX-8-limW;
+      g.fillText(limTxt,limX,yy);
+
       const vt=slN(r.v);
-      g.fillText(vt,px+pw-9-g.measureText(vt).width-26,yy);
-      g.fillStyle=T.mut; g.font='600 7.4px Inter,sans-serif';
-      g.fillText('≥'+r.lim.toFixed(2).replace('.',','),px+pw-9-24,yy);
+      g.fillStyle=cc; g.font='800 9px Inter,sans-serif';
+      const vtW=g.measureText(vt).width;
+      g.fillText(vt,limX-7-vtW,yy);
+
       g.fillStyle=cc;
-      g.beginPath(); g.arc(px+pw-13,yy-3,2.6,0,Math.PI*2); g.fill();
-      slReg(px+4,yy-10,pw-8,13,r.lab+' '+slN(r.v),
+      g.beginPath(); g.arc(dotX,yy-3,2.8,0,Math.PI*2); g.fill();
+      slReg(px+5,yy-11,pw-10,14,r.lab+' '+slN(r.v),
         'Faktor keamanan '+r.lab+' = '+slN(r.v)+' terhadap batas '+r.lim.toFixed(2).replace('.',',')+'. '+(r.v>=r.lim?'Memenuhi batas.':'Tidak memenuhi batas.'));
     });
     slReg(px,py,pw,ph,'Panel faktor keamanan',
