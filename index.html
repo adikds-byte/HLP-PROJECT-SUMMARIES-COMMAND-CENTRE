@@ -2322,98 +2322,114 @@ html.light .miTextarea{background:#ffffff;color:#0f172a}
 </style>
 
 <style id="header_center_mobile_css">
-/* Center-aligned header, buttons & clock panel (#hClock) */
-header.top .topin{
-  display:flex !important;
-  flex-wrap:wrap !important;
-  align-items:center !important;
-  justify-content:center !important;
-  text-align:center !important;
-  gap:8px 8px !important;
-  padding:10px 14px !important;
-}
-header.top .topsp{display:none !important}
-header.top .brand{
-  width:100% !important;
-  justify-content:center !important;
-  text-align:left !important;
-  gap:10px !important;
-}
-header.top .brand > div:last-child{min-width:0}
-header.top #hClock{
-  order:1 !important;
-  text-align:center !important;
-  margin:0 auto !important;
-  padding:5px 16px !important;
-  min-width:210px;
-}
-header.top #hClock b,
-header.top #hClock i{text-align:center !important}
-header.top .chip{
-  order:2 !important;
-  justify-content:center !important;
-}
-header.top .tbtn,
-header.top #secChip{
-  order:3 !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  margin:0 !important;
-}
-/* Force clean row break so clock stays centered above/beside buttons */
-@media (min-width:769px){
-  header.top .topin{max-width:1440px;margin:0 auto}
-  header.top #hClock{margin:0 4px !important}
-}
-/* Smartphone & small tablet cleanup */
-@media (max-width:768px){
-  header.top{position:sticky;top:0}
-  header.top .topin{padding:8px 10px !important;gap:6px !important}
+/* Laptop & Tablet (>= 601px): header teks, jam & tombol rata kanan */
+@media (min-width:601px){
+  header.top .topin{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    text-align:right !important;
+    gap:8px 8px !important;
+    padding:10px 16px !important;
+    max-width:1440px;
+    margin:0 auto;
+  }
+  header.top .topsp{display:none !important}
   header.top .brand{
-    flex-direction:row !important;
+    width:100% !important;
+    flex-direction:row-reverse !important;
+    justify-content:flex-start !important;
+    text-align:right !important;
+    gap:10px !important;
+  }
+  header.top .brand > div:last-child{min-width:0;text-align:right !important}
+  header.top .bname,
+  header.top .bsub{text-align:right !important}
+  header.top #hClock{
+    order:1 !important;
+    text-align:right !important;
+    margin:0 !important;
+    padding:5px 14px !important;
+    min-width:210px;
+  }
+  header.top #hClock b,
+  header.top #hClock i{text-align:right !important}
+  header.top .chip{
+    order:2 !important;
+    justify-content:flex-end !important;
+    text-align:right !important;
+  }
+  header.top .tbtn,
+  header.top #secChip{
+    order:3 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    margin:0 !important;
+  }
+}
+
+/* Smartphone (<= 600px): header teks, jam & tombol rata tengah (center) */
+@media (max-width:600px){
+  header.top{position:sticky;top:0}
+  header.top .topin{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
     justify-content:center !important;
     text-align:center !important;
-    gap:8px !important;
+    gap:6px !important;
+    padding:8px 10px !important;
   }
+  header.top .topsp{display:none !important}
+  header.top .brand{
+    width:100% !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    gap:6px !important;
+  }
+  header.top .brand > div:last-child{min-width:0;text-align:center !important}
+  header.top .bname{font-size:13px !important;line-height:1.2 !important;text-align:center !important}
+  header.top .bsub{font-size:9px !important;line-height:1.25 !important;text-align:center !important}
   header.top .blogo{width:32px !important;height:32px !important;flex:0 0 32px !important}
-  header.top .bname{font-size:13.5px !important;line-height:1.2 !important}
-  header.top .bsub{font-size:9.3px !important;line-height:1.25 !important}
   header.top #hClock{
+    order:1 !important;
     width:100% !important;
     max-width:340px !important;
+    margin:0 auto !important;
     padding:5px 10px !important;
     min-width:0 !important;
+    text-align:center !important;
   }
-  header.top #hClock b{font-size:13px !important}
-  header.top #hClock i{font-size:8.8px !important}
+  header.top #hClock b{font-size:13px !important;text-align:center !important}
+  header.top #hClock i{font-size:8.8px !important;text-align:center !important}
   header.top .chip{
+    order:2 !important;
     font-size:9px !important;
     padding:4px 9px !important;
     max-width:100%;
     white-space:normal !important;
     text-align:center !important;
+    justify-content:center !important;
   }
   header.top .tbtn,
   header.top #secChip{
-    font-size:10.5px !important;
-    padding:6px 9px !important;
+    order:3 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    font-size:10px !important;
+    padding:5px 8px !important;
     border-radius:9px !important;
     min-height:32px;
+    gap:4px !important;
+    margin:0 !important;
     flex:0 1 auto;
   }
   header.top #secChip .lbl{display:inline !important}
-}
-@media (max-width:480px){
-  header.top .topin{padding:7px 8px !important;gap:5px !important}
-  header.top .bname{font-size:12.5px !important}
-  header.top .bsub{font-size:8.5px !important}
-  header.top .tbtn,
-  header.top #secChip{
-    font-size:10px !important;
-    padding:5px 8px !important;
-    gap:4px !important;
-  }
 }
 </style>
 
