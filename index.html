@@ -2433,36 +2433,6 @@ html.light .miTextarea{background:#ffffff;color:#0f172a}
 }
 </style>
 
-<style id="geologist_btn_css">
-header.top #btnGeologist{
-  text-decoration:none;
-  border-color:rgba(16,185,129,.55);
-  background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(14,165,233,.16));
-  color:#d1fae5;
-  gap:6px;
-}
-header.top #btnGeologist:hover{
-  border-color:rgba(52,211,153,.85);
-  background:linear-gradient(135deg,rgba(16,185,129,.34),rgba(14,165,233,.26));
-  color:#ffffff;
-}
-header.top #btnGeologist svg{
-  width:14px;
-  height:14px;
-  flex-shrink:0;
-}
-html.light header.top #btnGeologist{
-  border-color:rgba(5,150,105,.55);
-  background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(14,165,233,.12));
-  color:#065f46;
-}
-html.light header.top #btnGeologist:hover{
-  border-color:rgba(5,150,105,.85);
-  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(14,165,233,.20));
-  color:#064e3b;
-}
-</style>
-
 <style id="dev_modal_walker_css">
 #devOv .devCard{width:min(760px,95vw);padding:20px;border-radius:18px;border:1px solid var(--line2);
   background:linear-gradient(165deg,rgba(8,28,44,.98),rgba(4,14,24,.99));box-shadow:0 32px 90px rgba(0,0,0,.72)}
@@ -2518,6 +2488,139 @@ nav.nav .nb,
   #navTabs{padding:6px 8px !important;gap:4px !important}
   nav.nav .nb{font-size:10px !important;padding:5px 8px !important;white-space:normal !important;line-height:1.2 !important}
 }
+</style>
+
+<style id="guard_auth_css">
+#guardOv .gWrap{position:relative}
+#guardOv.gAuthLocked .gBody,
+#guardOv.gAuthLocked .gFoot{filter:blur(6px) brightness(.45);pointer-events:none;user-select:none}
+#gAuthGate{position:absolute;inset:68px 0 0 0;z-index:40;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(2,10,18,.68);backdrop-filter:blur(6px)}
+#guardOv.gAuthLocked #gAuthGate{display:flex;animation:fade .2s ease}
+.gAuthBox{width:min(380px,94%);border-radius:16px;padding:22px 20px;border:1px solid rgba(56,189,248,.48);
+  background:linear-gradient(165deg,rgba(8,28,44,.98),rgba(4,12,22,.99));box-shadow:0 28px 70px rgba(0,0,0,.72);color:#e2e8f0;text-align:center}
+.gAuthIc{width:46px;height:46px;margin:0 auto 10px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(14,165,233,.28));border:1px solid rgba(124,249,176,.5);color:#7cf9b0}
+.gAuthBox h4{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:.04em}
+.gAuthBox p{margin:0 0 14px;font-size:11px;color:#94a3b8;line-height:1.45}
+.gAuthField{position:relative;margin-bottom:10px;text-align:left}
+.gAuthField label{display:block;font-size:10px;font-family:var(--mono);color:#7dd3fc;margin-bottom:4px;font-weight:700;letter-spacing:.05em}
+.gAuthField input{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.38);
+  background:rgba(2,12,24,.9);color:#f1f5f9;font-size:12.5px;outline:none;user-select:text !important;-webkit-user-select:text !important}
+.gAuthField input:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.gAuthEye{position:absolute;right:8px;bottom:7px;background:none;border:0;color:#94a3b8;cursor:pointer;font-size:13px;padding:2px 4px}
+.gAuthErr{min-height:16px;font-size:11px;color:#fda4af;margin:4px 0 10px;font-weight:700}
+.gAuthBtn{width:100%;padding:9px 14px;border-radius:10px;border:1px solid rgba(52,211,153,.55);cursor:pointer;
+  background:linear-gradient(135deg,#059669,#0284c7);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.gAuthBtn:hover{filter:brightness(1.08)}
+.gAuthHint{margin-top:10px;font-size:10px;color:#64748b;font-family:var(--mono)}
+</style>
+
+<style id="guard_auth_anim_css">
+@keyframes gAuthFloatIn{
+  0%{opacity:0;transform:translateY(22px) scale(.92);filter:blur(6px)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes gAuthScan{
+  0%{top:-35%;opacity:0}
+  20%{opacity:.85}
+  80%{opacity:.85}
+  100%{top:115%;opacity:0}
+}
+@keyframes gAuthOrbitSpin{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+@keyframes gAuthOrbitRev{
+  0%{transform:rotate(360deg)}
+  100%{transform:rotate(0deg)}
+}
+@keyframes gAuthShake{
+  0%,100%{transform:translateX(0)}
+  15%,55%{transform:translateX(-10px)}
+  35%,75%{transform:translateX(10px)}
+  90%{transform:translateX(-4px)}
+}
+@keyframes gAuthPulse{
+  0%,100%{box-shadow:0 0 18px rgba(56,189,248,.35),0 0 0 0 rgba(16,185,129,.35)}
+  50%{box-shadow:0 0 28px rgba(56,189,248,.6),0 0 0 10px rgba(16,185,129,0)}
+}
+@keyframes gAuthGrantBurst{
+  0%{transform:scale(.95);opacity:1}
+  100%{transform:scale(1.65);opacity:0}
+}
+@keyframes gAuthFadeOut{
+  0%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.06);filter:blur(8px)}
+}
+#guardOv.gAuthLocked #gAuthGate{
+  background:radial-gradient(circle at 50% 42%,rgba(14,165,233,.18),rgba(2,8,16,.78)) !important;
+  backdrop-filter:blur(8px);
+}
+#gAuthGate .gAuthBox{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(7,24,42,.96),rgba(3,12,24,.98)) !important;
+  box-shadow:0 28px 80px rgba(0,0,0,.78),0 0 42px rgba(14,165,233,.22),inset 0 0 28px rgba(56,189,248,.08) !important;
+  animation:gAuthFloatIn .42s cubic-bezier(.16,1,.3,1) both;
+}
+#gAuthGate .gAuthBox::before{
+  content:"";position:absolute;left:0;right:0;height:42%;top:-42%;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,transparent,rgba(56,189,248,.16),rgba(16,185,129,.22),transparent);
+  animation:gAuthScan 3.4s ease-in-out infinite;
+}
+#gAuthGate .gAuthBox > *{position:relative;z-index:1}
+#gAuthGate .gAuthIc{
+  position:relative;width:64px !important;height:64px !important;border-radius:50% !important;
+  margin:0 auto 14px !important;font-size:24px !important;
+  background:radial-gradient(circle at 35% 30%,rgba(56,189,248,.35),rgba(6,24,40,.92)) !important;
+  border:1.5px solid rgba(56,189,248,.75) !important;
+  animation:gAuthPulse 2.4s ease-in-out infinite;
+}
+#gAuthGate .gAuthIc::before,
+#gAuthGate .gAuthIc::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+}
+#gAuthGate .gAuthIc::before{
+  inset:-8px;border:1.5px dashed rgba(52,211,153,.72);
+  animation:gAuthOrbitSpin 6.5s linear infinite;
+}
+#gAuthGate .gAuthIc::after{
+  inset:-15px;border:1px solid transparent;border-top-color:rgba(56,189,248,.85);border-bottom-color:rgba(168,85,247,.75);
+  animation:gAuthOrbitRev 4.2s linear infinite;
+}
+#gAuthGate .gAuthBox.gDenied{
+  border-color:rgba(244,63,94,.88) !important;
+  box-shadow:0 0 42px rgba(244,63,94,.42),inset 0 0 24px rgba(244,63,94,.16) !important;
+  animation:gAuthShake .48s cubic-bezier(.36,.07,.19,.97) both !important;
+}
+#gAuthGate .gAuthBox.gDenied .gAuthIc{
+  border-color:#fb7185 !important;
+  background:radial-gradient(circle at 35% 30%,rgba(244,63,94,.45),rgba(40,8,20,.94)) !important;
+}
+#gAuthGate .gAuthBox.gGranted{
+  border-color:#34d399 !important;
+  box-shadow:0 0 56px rgba(16,185,129,.52),inset 0 0 28px rgba(16,185,129,.22) !important;
+}
+#gAuthGate .gAuthBox.gGranted .gAuthIc{
+  border-color:#34d399 !important;
+  background:radial-gradient(circle at 35% 30%,rgba(52,211,153,.55),rgba(4,40,30,.94)) !important;
+}
+#gAuthGate .gAuthBox.gGranted .gAuthIc::before{
+  border:2px solid #34d399;animation:gAuthGrantBurst .65s ease-out forwards !important;
+}
+#gAuthGate .gAuthBox.gClosing{
+  animation:gAuthFadeOut .36s ease forwards !important;
+}
+.gAuthProgWrap{height:4px;width:100%;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin:0 0 10px;display:none}
+.gAuthProgWrap.on{display:block}
+.gAuthProgBar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#10b981,#a7f3d0);transition:width .55s cubic-bezier(.16,1,.3,1)}
+</style>
+
+<style id="cyber_guard_click_fix_css">
+#secChip{pointer-events:auto !important;position:relative;z-index:2}
+#guardOv.on{display:block !important;opacity:1 !important;pointer-events:auto !important}
+#guardOv.gAuthLocked #gAuthGate{pointer-events:auto !important}
+#gAuthGate input, #gAuthGate button{pointer-events:auto !important}
 </style>
 </head>
 <body>
@@ -2661,9 +2764,9 @@ nav.nav .nb,
       <button class="tbtn" id="btnMasterImport" type="button" onclick="openMasterImport()" title="Master Import Dokumen HLP (Google Drive / File Internal)" style="border-color:rgba(56,189,248,.55);background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(16,185,129,.16));color:#e0f2fe">&#128229; Master Import</button>
       <button class="tbtn prim" id="btnWordTop" type="button">&#128196; Ekspor Word</button>
       <button class="tbtn" id="btnHelp" type="button" title="Buka Help System & Panduan (H / ?)">&#10067; Help System</button>
-      <button id="secChip" type="button" title="Cyber Guard HUD — Anti-Hacker (Ctrl+U, F12, Anti-Copy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4.5"/></svg><span>Cyber Guard</span><span class="dot"></span><b id="secChipN">0</b></button>
-      <a class="tbtn" id="btnGeologist" href="https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/" target="_blank" rel="noopener noreferrer" title="Buka Geologi Command Centre di Tab Baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 9 8l4 6 3-4 5 9H3Z"/><path d="M7.5 14h9"/></svg>Geologist</a>
+      <button id="secChip" type="button" onclick="if(window.secGuardOpen){window.secGuardOpen();}else{const g=document.getElementById('guardOv');if(g){g.classList.add('on');g.setAttribute('aria-hidden','false');}}" title="Cyber Guard HUD — Anti-Hacker (Ctrl+U, F12, Anti-Copy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4.5"/></svg><span>Cyber Guard</span><span class="dot"></span><b id="secChipN">0</b></button>
       <button class="tbtn" id="btnDev" type="button">&#128187; Programmer</button>
+      <a class="tbtn" id="btnGeologist" href="https://adikds-byte.github.io/GEOLOGI-COMMAND-CENTRE/" target="_blank" rel="noopener" title="Buka Geologi Command Centre" style="text-decoration:none;border-color:rgba(245,158,11,.5);background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(16,185,129,.12));color:#fde68a">&#129704; Geologist &#8599;</a>
       <div id="hClock"><b>--:--:--</b><i>Memuat waktu WIB &amp; Hijriyah…</i></div>
     </div>
   </header>
@@ -10464,6 +10567,26 @@ function updateRainTarp(val){
       <button class="gX" id="gClose" aria-label="Tutup Cyber Guard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
 
+    <div id="gAuthGate" role="region" aria-label="Autentikasi Cyber Guard HUD">
+      <form class="gAuthBox" id="gAuthForm" autocomplete="off">
+        <div class="gAuthIc" aria-hidden="true">&#128274;</div>
+        <h4>Autentikasi Cyber Guard HUD</h4>
+        <p>Masukkan Username dan Password untuk membuka pengaturan dan log proteksi Cyber Guard.</p>
+        <div class="gAuthField">
+          <label for="gAuthUser">USERNAME</label>
+          <input id="gAuthUser" type="text" placeholder="Masukkan username…" autocomplete="username" required>
+        </div>
+        <div class="gAuthField">
+          <label for="gAuthPass">PASSWORD</label>
+          <input id="gAuthPass" type="password" placeholder="Masukkan password…" autocomplete="current-password" required>
+          <button type="button" class="gAuthEye" id="gAuthEye" title="Tampilkan / Sembunyikan Password">&#128065;</button>
+        </div>
+        <div class="gAuthProgWrap" id="gAuthProgWrap"><div class="gAuthProgBar" id="gAuthProgBar"></div></div>
+      <div class="gAuthErr" id="gAuthErr"></div>
+        <button type="submit" class="gAuthBtn">&#128275; Buka Pengaturan HUD</button>
+        <div class="gAuthHint">Klik tombol &#10005; di pojok kanan atas untuk membatalkan.</div>
+      </form>
+    </div>
     <div class="gBody">
       <!-- panggung animasi: penjaga berjalan + orbit atom -->
       <section class="gStage" aria-label="Animasi penjaga keamanan">
@@ -10614,6 +10737,7 @@ function updateRainTarp(val){
     </div>
 
     <div class="gFoot">
+      <button class="gBtn" id="gLockBtn" type="button" title="Kunci kembali pengaturan Cyber Guard">&#128274; Kunci</button>
       <button class="gBtn dan" id="gTest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg>Uji proteksi</button>
       <button class="gBtn" id="gClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Bersihkan log</button>
       <button class="gBtn pri" id="gClose2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Tutup HUD</button>
@@ -10817,13 +10941,19 @@ function updateRainTarp(val){
     return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable === true;
   }
   function inChat(t){
-    return !!(t && t.closest && t.closest('#chatWrap'));
+    return !!(t && t.closest && t.closest('#chatWrap, #chatOv, #tab-chat'));
+  }
+  function inMusic(t){
+    return !!(t && t.closest && t.closest('#musicOv, #mpDock, #mpMini, #mpGuideOv, #musicFab'));
+  }
+  function inInteractiveUi(t){
+    return inMusic(t) || inChat(t) || !!(t && t.closest && t.closest('#miOv, #tab-sl input, #tab-sl button, .mpRow, .mpPl, .mpItem, .mpList, button, input, select, textarea, [role="slider"]'));
   }
 
   /* ---------------- pemasangan sensor ---------------- */
   document.addEventListener('contextmenu', function(e){
     if (!SEC.cfg.menu) return;
-    if (isTyping(e.target)) return;
+    if (isTyping(e.target) || inMusic(e.target)) return;
     e.preventDefault();
     hit('menu', 'Klik kanan / menu konteks diblokir');
   }, true);
@@ -10851,7 +10981,7 @@ function updateRainTarp(val){
     if (k === 's'){ e.preventDefault(); e.stopPropagation(); hit('print', 'Menyimpan halaman (Ctrl+S) diblokir'); return; }
     if (k === 'p'){ e.preventDefault(); e.stopPropagation(); hit('print', 'Mencetak halaman (Ctrl+P) diblokir'); return; }
     if (k === 'a' && !tgt){ e.preventDefault(); e.stopPropagation(); hit('select', 'Memilih seluruh halaman (Ctrl+A) diblokir'); return; }
-    if ((k === 'c' || k === 'x') && !tgt && !inChat(e.target)){
+    if ((k === 'c' || k === 'x') && !tgt && !inChat(e.target) && !inMusic(e.target)){
       e.preventDefault(); e.stopPropagation();
       hit('select', 'Menyalin konten (' + (k === 'c' ? 'Ctrl+C' : 'Ctrl+X') + ') diblokir');
       return;
@@ -10864,20 +10994,21 @@ function updateRainTarp(val){
 
   document.addEventListener('selectstart', function(e){
     if (!SEC.cfg.select) return;
-    if (isTyping(e.target) || inChat(e.target)) return;
+    if (isTyping(e.target) || inInteractiveUi(e.target)) return;
     e.preventDefault();
     hit('select', 'Upaya menyeleksi teks diblokir');
   }, true);
 
   document.addEventListener('copy', function(e){
     if (!SEC.cfg.select) return;
-    if (isTyping(e.target) || inChat(e.target)) return;
+    if (isTyping(e.target) || inChat(e.target) || inMusic(e.target)) return;
     e.preventDefault();
     hit('select', 'Penyalinan konten (Ctrl+C) diblokir');
   }, true);
 
   document.addEventListener('dragstart', function(e){
     if (!SEC.cfg.drag) return;
+    if (isTyping(e.target) || inInteractiveUi(e.target)) return;
     e.preventDefault();
     hit('drag', 'Penyeretan aset konten diblokir');
   }, true);
@@ -11826,6 +11957,106 @@ function updateRainTarp(val){
     const saved = localStorage.getItem(UPD_KEY);
     if(saved){ applyStateToDom(JSON.parse(saved), false); }
   }catch(e){}
+})();
+</script>
+
+
+
+<script id="guard_auth_js">
+(function(){
+  'use strict';
+  const VALID_USER = 'Newbie';
+  const VALID_PASS = 'Newbie007';
+  const ov = document.getElementById('guardOv');
+  const form = document.getElementById('gAuthForm');
+  const uIn = document.getElementById('gAuthUser');
+  const pIn = document.getElementById('gAuthPass');
+  const err = document.getElementById('gAuthErr');
+  const eye = document.getElementById('gAuthEye');
+  const lockBtn = document.getElementById('gLockBtn');
+  const ic = form ? form.querySelector('.gAuthIc') : null;
+  const progWrap = document.getElementById('gAuthProgWrap');
+  const progBar = document.getElementById('gAuthProgBar');
+  if(!ov || !form) return;
+  let busy = false;
+
+  function resetVisual(){
+    busy = false;
+    form.classList.remove('gDenied', 'gGranted', 'gClosing');
+    if(ic) ic.innerHTML = '&#128274;';
+    if(progWrap) progWrap.classList.remove('on');
+    if(progBar) progBar.style.width = '0%';
+    if(err){ err.style.color = '#fda4af'; err.textContent = ''; }
+  }
+  function lockGuard(){
+    if(!ov.classList.contains('gAuthLocked')) ov.classList.add('gAuthLocked');
+    resetVisual();
+    if(uIn) uIn.value = '';
+    if(pIn) pIn.value = '';
+  }
+  function unlockGuard(){
+    if(ov.classList.contains('gAuthLocked')) ov.classList.remove('gAuthLocked');
+    resetVisual();
+  }
+
+  let wasOpen = ov.classList.contains('on');
+  const mo = new MutationObserver(() => {
+    const isOpen = ov.classList.contains('on');
+    if(isOpen === wasOpen) return;
+    wasOpen = isOpen;
+    if(isOpen){
+      if(!ov.dataset.unlocked){
+        if(!ov.classList.contains('gAuthLocked')) lockGuard();
+        setTimeout(() => { try{ uIn && uIn.focus(); }catch(e){} }, 160);
+      }
+    } else {
+      delete ov.dataset.unlocked;
+      if(!ov.classList.contains('gAuthLocked')) lockGuard();
+    }
+  });
+  mo.observe(ov, { attributes: true, attributeFilter: ['class'] });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(busy) return;
+    const u = (uIn?.value || '').trim();
+    const p = (pIn?.value || '');
+    if(u === VALID_USER && p === VALID_PASS){
+      busy = true;
+      form.classList.remove('gDenied');
+      form.classList.add('gGranted');
+      if(ic) ic.innerHTML = '&#128275;';
+      if(err){ err.style.color = '#6ee7b7'; err.textContent = 'ACCESS GRANTED • Membuka kontrol HUD…'; }
+      if(progWrap) progWrap.classList.add('on');
+      requestAnimationFrame(() => { if(progBar) progBar.style.width = '100%'; });
+      setTimeout(() => { form.classList.add('gClosing'); }, 520);
+      setTimeout(() => {
+        ov.dataset.unlocked = '1';
+        unlockGuard();
+        if(typeof toast === 'function') toast('Akses Cyber Guard HUD berhasil dibuka.');
+      }, 860);
+    } else {
+      form.classList.remove('gDenied', 'gGranted');
+      void form.offsetWidth; // restart shake animation
+      form.classList.add('gDenied');
+      if(err){ err.style.color = '#fda4af'; err.textContent = 'ACCESS DENIED • Username atau Password salah!'; }
+      if(pIn){ pIn.value = ''; pIn.focus(); }
+      setTimeout(() => form.classList.remove('gDenied'), 900);
+    }
+  });
+
+  if(eye && pIn){
+    eye.addEventListener('click', function(){
+      pIn.type = pIn.type === 'password' ? 'text' : 'password';
+    });
+  }
+  if(lockBtn){
+    lockBtn.addEventListener('click', function(){
+      delete ov.dataset.unlocked;
+      lockGuard();
+      if(typeof toast === 'function') toast('Cyber Guard HUD dikunci kembali.');
+    });
+  }
 })();
 </script>
 
