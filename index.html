@@ -1172,6 +1172,19 @@ html.light .geoCleanWrap { background: #f8fbff; }
   font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--cyan); min-width: 40px; text-align: center;
 }
 
+
+/* ===== HIDE / UNHIDE PANEL OPERASI BUMI 3D (#earthHud) ===== */
+#earthHud .ehLabelBtn {
+  background: none; border: 0; padding: 0 2px; margin: 0; color: #67e8f9; font-weight: 800;
+  font-size: inherit; font-family: inherit; letter-spacing: .04em; cursor: pointer; white-space: nowrap;
+}
+html.light #earthHud .ehLabelBtn { color: #0369a1; }
+#earthHud .ehBtn.ehTog {
+  min-width: 24px; padding: 3px 6px; font-size: 10px; line-height: 1;
+}
+#earthHud.hid #ehControls { display: none !important; }
+#earthHud.hid { padding-right: 8px; gap: 5px; }
+
 </style>
 <style id="musiccss">
 /* ================= PLAY MUSIC ================= */
@@ -1931,11 +1944,14 @@ html.light #mpGuideCard ul { color: #1e3a52 !important; }
 <!-- FLOATING HUD KONTROL BUMI 3D BACKGROUND -->
 <div id="earthHud">
   <span class="ehDot"></span>
-  <span style="color:#67e8f9;font-weight:800">BUMI 3D:</span>
-  <button type="button" class="ehBtn" onclick="zoomActiveEarth(-6)" title="Zoom In (+)">+</button>
-  <button type="button" class="ehBtn" onclick="zoomActiveEarth(6)" title="Zoom Out (-)">&minus;</button>
-  <button type="button" class="ehBtn amber" onclick="resetActiveEarth()" title="Reset Orbit Bumi 3D">&#10226;</button>
-  <button type="button" id="btnToggleFreeEarthBg" class="ehBtn wide" onclick="toggleBackgroundEarthFreeMode()">&#127758; Eksplorasi Penuh</button>
+  <button type="button" class="ehLabelBtn" id="ehToggleLbl" onclick="toggleEarthHud()" title="Sembunyikan / Tampilkan Panel Operasi Bumi 3D">BUMI 3D</button>
+  <span id="ehControls" style="display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap">
+    <button type="button" class="ehBtn" onclick="zoomActiveEarth(-6)" title="Zoom In (+)">+</button>
+    <button type="button" class="ehBtn" onclick="zoomActiveEarth(6)" title="Zoom Out (-)">&minus;</button>
+    <button type="button" class="ehBtn amber" onclick="resetActiveEarth()" title="Reset Orbit Bumi 3D">&#10226;</button>
+    <button type="button" id="btnToggleFreeEarthBg" class="ehBtn wide" onclick="toggleBackgroundEarthFreeMode()">&#127758; Eksplore</button>
+  </span>
+  <button type="button" class="ehBtn ehTog" id="ehHideBtn" onclick="toggleEarthHud()" title="Sembunyikan Panel Operasi Bumi 3D" aria-label="Sembunyikan atau tampilkan panel Bumi 3D">&#9664;</button>
 </div>
 
 <!-- ==================== 1. LOADING SCREEN FULLSCREEN DENGAN 3D BUMI NYATA ==================== -->
@@ -3007,7 +3023,7 @@ function toggleBackgroundEarthFreeMode(){
     toast('Mode Eksplorasi Bumi 3D Penuh aktif — Geser & Scroll untuk memutar');
   }else{
     bg.classList.remove('full-view');
-    btn.innerHTML = '&#127758; Eksplorasi Penuh';
+    btn.innerHTML = '&#127758; Eksplore';
   }
 }
 
@@ -9685,6 +9701,31 @@ function updateRainTarp(val){
     if(document.fullscreenElement === w) document.exitFullscreen && document.exitFullscreen();
     else w.requestFullscreen && w.requestFullscreen().catch(function(){});
   };
+})();
+</script>
+
+<script id="earth_hud_toggle_js">
+(function(){
+  var KEY = 'hlp_earth_hud_hid';
+  function applyState(hid){
+    var hud = document.getElementById('earthHud');
+    var btn = document.getElementById('ehHideBtn');
+    if(!hud) return;
+    hud.classList.toggle('hid', !!hid);
+    if(btn){
+      btn.innerHTML = hid ? '&#9654;' : '&#9664;';
+      btn.title = hid ? 'Tampilkan Panel Operasi Bumi 3D' : 'Sembunyikan Panel Operasi Bumi 3D';
+    }
+  }
+  window.toggleEarthHud = function(){
+    var hud = document.getElementById('earthHud'); if(!hud) return;
+    var next = !hud.classList.contains('hid');
+    applyState(next);
+    try{ localStorage.setItem(KEY, next ? '1' : '0'); }catch(e){}
+  };
+  try{
+    if(localStorage.getItem(KEY) === '1') applyState(true);
+  }catch(e){}
 })();
 </script>
 </body>
