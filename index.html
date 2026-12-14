@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<script>
+try {
+  if (localStorage.getItem("hlp-cc-theme") === "light") {
+    document.documentElement.classList.remove("dark");
+    document.documentElement.classList.add("light");
+  }
+} catch (e) {}
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>HLP PROJECT SUMMARIES COMMAND CENTRE PRO v2.0 — Daily Review Closure DAM 6A &amp; DAM 5 (04–10 Des 2026)</title>
+<meta name="description" content="Command Centre Pro v2.0 untuk Evaluasi Progres Konstruksi Penghapusan Fungsi Bendungan No. 5 & No. 6A (Pad C Extension Stage 1), Tujuh Bukit – PT Bumi Suksesindo & PT Cipta Harmoni Selaras." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 46 L22 24 L33 35 L44 16 L56 46 Z' fill='%2310b981'/%3E%3Ccircle cx='47' cy='15' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --ts: 1;
+  --bg: #04101c;
+  --bg2: #061726;
+  --bg3: #0a2233;
+  --panel: rgba(8, 26, 40, 0.84);
+  --panel2: rgba(11, 36, 54, 0.94);
+  --card-solid: #081c2c;
+  --line: rgba(56, 189, 248, 0.18);
+  --line2: rgba(56, 189, 248, 0.36);
+  --ink: #e8f3f9;
+  --ink2: #c5dae6;
+  --mut: #8aa6b8;
+  --mut2: #5d7c8f;
+  --teal: #10b981;
+  --teal2: #34d399;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --lime: #a3e635;
+  --sh: 0 18px 46px rgba(0, 0, 0, 0.48);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+html.light {
+  --bg: #eef4f8;
+  --bg2: #e2ecf2;
+  --bg3: #ffffff;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel2: rgba(255, 255, 255, 0.98);
+  --card-solid: #ffffff;
+  --line: rgba(15, 118, 110, 0.20);
+  --line2: rgba(15, 118, 110, 0.38);
+  --ink: #0f172a;
+  --ink2: #1e293b;
+  --mut: #475569;
+  --mut2: #64748b;
+  --teal: #0f766e;
+  --teal2: #059669;
+  --cyan: #0284c7;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --violet: #7c3aed;
+  --lime: #4d7c0f;
+  --sh: 0 12px 32px rgba(15, 23, 42, 0.09);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: calc(14px * var(--ts)); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(1100px 620px at 10% -8%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(960px 580px at 92% 0%, rgba(56, 189, 248, 0.13), transparent 58%),
+    radial-gradient(880px 640px at 55% 110%, rgba(167, 139, 250, 0.09), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.58;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.28s, color 0.28s;
+}
+
+.gridbg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 88%);
+}
+html.light .gridbg { opacity: 0.45; }
+
+.mono { font-family: var(--mono); }
+.grad {
+  background: linear-gradient(100deg, var(--teal), var(--cyan) 55%, var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- TOP HEADER BAR ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(16px) saturate(145%);
+  background: linear-gradient(180deg, rgba(4, 16, 28, 0.95), rgba(4, 16, 28, 0.82));
+  border-bottom: 1px solid var(--line2);
+}
+html.light .topbar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.88));
+}
+.topin {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.blogo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(from 210deg, #10b981, #38bdf8, #a78bfa, #f59e0b, #10b981);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 8px 22px rgba(16, 185, 129, 0.28);
+}
+.blogo svg { width: 22px; height: 22px; color: #04101c; }
+.bname { font-weight: 900; font-size: 1.04rem; letter-spacing: 0.02em; line-height: 1.15; }
+.bsub { font-family: var(--mono); font-size: 0.68rem; color: var(--mut); letter-spacing: 0.07em; text-transform: uppercase; }
+.topsp { flex: 1 1 auto; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: rgba(56, 189, 248, 0.08);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.78rem;
+  transition: 0.18s;
+  white-space: nowrap;
+}
+.tbtn:hover { border-color: var(--cyan); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18); }
+.tbtn.prim {
+  background: linear-gradient(120deg, #0f766e, #0284c7);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+}
+.tbtn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+.clockbox {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--cyan);
+  text-align: right;
+  line-height: 1.3;
+  padding-left: 4px;
+}
+.clockbox b { display: block; font-size: 0.85rem; color: var(--ink); }
+
+/* ---------- MAIN WRAPPER ---------- */
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 16px 16px 120px;
+}
+
+/* ---------- HERO BANNER ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.45fr 0.95fr;
+  gap: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: var(--sh);
+  backdrop-filter: blur(14px);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(500px 240px at 90% 20%, rgba(16, 185, 129, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.htags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.htag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--teal2);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+.htag.cy { background: rgba(56, 189, 248, 0.12); color: var(--cyan); border-color: rgba(56, 189, 248, 0.32); }
+.htag.am { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.32); }
+.hero h1 { margin: 0 0 6px; font-size: 1.48rem; line-height: 1.22; font-weight: 900; }
+.hero p { margin: 0 0 12px; color: var(--ink2); font-size: 0.9rem; }
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.mitem {
+  background: rgba(4, 16, 28, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+html.light .mitem { background: #f8fafc; }
+.mitem span { display: block; font-family: var(--mono); font-size: 0.64rem; color: var(--mut); text-transform: uppercase; }
+.mitem b { font-size: 0.8rem; color: var(--ink); }
+
+.globe-card {
+  background: rgba(4, 16, 28, 0.65);
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+html.light .globe-card { background: linear-gradient(145deg, #071929, #0d2b45); color: #e8f3f9; }
+#earthCanvas { width: 100%; height: 155px; display: block; cursor: grab; }
+#earthCanvas:active { cursor: grabbing; }
+.globe-foot {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: #8aa6b8;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  padding-top: 7px;
+  margin-top: 4px;
+}
+.globe-foot b { color: #38bdf8; }
+
+/* ---------- KPI RIBBON ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 13px;
+  padding: 11px 13px;
+  box-shadow: var(--sh);
+  transition: transform 0.18s, border-color 0.18s;
+}
+.kpi:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.kpi.cy { border-left-color: var(--cyan); }
+.kpi.am { border-left-color: var(--amber); }
+.kpi.rs { border-left-color: var(--rose); }
+.kpi.vi { border-left-color: var(--violet); }
+.kpi .klbl { font-family: var(--mono); font-size: 0.66rem; color: var(--mut); text-transform: uppercase; font-weight: 700; }
+.kpi .kval { font-size: 1.24rem; font-weight: 900; margin: 3px 0 2px; letter-spacing: -0.01em; }
+.kpi .ksub { font-family: var(--mono); font-size: 0.68rem; color: var(--ink2); }
+
+/* ---------- TAB NAVIGATION ---------- */
+.tabbar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  scrollbar-width: thin;
+}
+.tabbtn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.18s;
+}
+.tabbtn:hover { color: var(--ink); background: rgba(56, 189, 248, 0.08); }
+.tabbtn.active {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.22));
+  color: var(--ink);
+  border-color: var(--cyan);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.16);
+}
+.tabnum {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--cyan);
+}
+
+.pane { display: none; animation: fadeIn 0.28s ease; }
+.pane.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- CARDS & GRID ---------- */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--sh);
+  backdrop-filter: blur(12px);
+  margin-bottom: 16px;
+}
+.chd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.chd h2, .chd h3 { margin: 0; font-size: 1.04rem; font-weight: 800; }
+.badge {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid;
+}
+.b-ok { background: rgba(16, 185, 129, 0.15); color: var(--teal2); border-color: rgba(16, 185, 129, 0.45); }
+.b-warn { background: rgba(245, 158, 11, 0.15); color: var(--amber); border-color: rgba(245, 158, 11, 0.45); }
+.b-bad { background: rgba(251, 113, 133, 0.15); color: var(--rose); border-color: rgba(251, 113, 133, 0.45); }
+.b-cy { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border-color: rgba(56, 189, 248, 0.45); }
+
+/* ---------- TABLES ---------- */
+.tbl-wrap { overflow-x: auto; border-radius: 11px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+th {
+  background: linear-gradient(90deg, #0f766e, #0369a1);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 9px 11px;
+  text-align: left;
+}
+td { padding: 8px 11px; border-bottom: 1px solid var(--line); color: var(--ink2); }
+tr:nth-child(even) td { background: rgba(56, 189, 248, 0.03); }
+tr.totrow td { background: rgba(16, 185, 129, 0.14); font-weight: 800; color: var(--ink); border-top: 2px solid var(--teal); }
+.num { text-align: right; font-family: var(--mono); }
+
+/* ---------- PROGRESS BARS ---------- */
+.pbar-wrap { margin: 10px 0; }
+.pbar-lbl { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+.pbar { height: 12px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; border: 1px solid var(--line); }
+.pfill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), var(--cyan)); transition: width 0.5s ease; }
+.pfill.am { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.pfill.vi { background: linear-gradient(90deg, #8b5cf6, #38bdf8); }
+
+/* ---------- ENGINEERING CALLOUTS (RISALAH / SARAN / KESIMPULAN) ---------- */
+.rsk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.rsk {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cyan);
+  background: rgba(4, 16, 28, 0.42);
+  font-size: 0.83rem;
+}
+html.light .rsk { background: #f8fafc; }
+.rsk.saran { border-left-color: var(--amber); }
+.rsk.kesimp { border-left-color: var(--teal); }
+.rsk h4 { margin: 0 0 6px; font-size: 0.84rem; text-transform: uppercase; font-family: var(--mono); letter-spacing: 0.04em; color: var(--cyan); }
+.rsk.saran h4 { color: var(--amber); }
+.rsk.kesimp h4 { color: var(--teal2); }
+.rsk ol, .rsk ul { margin: 0; padding-left: 18px; }
+.rsk li { margin-bottom: 4px; }
+
+/* ---------- INTERACTIVE SVG MAPS & SCHEMATICS ---------- */
+.svg-box {
+  background: #030d17;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  padding: 12px;
+  position: relative;
+}
+.svg-box svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+.pt-node { cursor: pointer; transition: transform 0.15s; }
+.pt-node:hover { opacity: 0.88; }
+.pt-detail {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.82rem;
+}
+
+/* ---------- SIMULATOR CONTROLS ---------- */
+.sim-panel {
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.sim-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.sim-row input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--teal); }
+
+/* ---------- WINDY FRAME ---------- */
+.windy-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line2);
+  background: #030d17;
+  min-height: 410px;
+  position: relative;
+}
+.windy-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
+
+/* ---------- FLOATING AI CHATBOT ---------- */
+.chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #10b981, #0284c7);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.42);
+  cursor: pointer;
+}
+.chat-win {
+  position: fixed;
+  right: 20px;
+  bottom: 76px;
+  width: min(410px, calc(100vw - 28px));
+  max-height: 72vh;
+  z-index: 95;
+  background: var(--panel2);
+  border: 1px solid var(--cyan);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+.chat-win.open { display: flex; }
+.chat-hd {
+  padding: 11px 14px;
+  background: linear-gradient(90deg, #0f766e, #0369a1);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+.chat-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+}
+.cmsg {
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  max-width: 90%;
+}
+.cmsg.bot { background: rgba(56, 189, 248, 0.12); border: 1px solid var(--line2); align-self: flex-start; color: var(--ink); }
+.cmsg.usr { background: linear-gradient(120deg, #0f766e, #0284c7); color: #fff; align-self: flex-end; }
+.chat-chips { display: flex; gap: 5px; flex-wrap: wrap; padding: 6px 10px; border-top: 1px solid var(--line); }
+.cchip {
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--cyan);
+  cursor: pointer;
+}
+.chat-in { display: flex; gap: 6px; padding: 9px 10px; border-top: 1px solid var(--line); }
+.chat-in input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+.chat-in button {
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 0;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1120px) {
+  .hero { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(3, 1fr); }
+  .g2, .g3, .rsk-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .meta-grid { grid-template-columns: 1fr; }
+  .clockbox { display: none; }
+}
+@media print {
+  .topbar, .tabbar, .chat-fab, .chat-win, .no-print { display: none !important; }
+  .pane { display: block !important; page-break-after: always; }
+  body { background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+<div class="gridbg"></div>
+
+<!-- TOP COMMAND BAR -->
+<header class="topbar">
+  <div class="topin">
+    <div class="brand">
+      <div class="blogo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M3 19L9 9l5 6 4-8 3 12H3z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="bname">HLP PROJECT SUMMARIES <span class="grad">COMMAND CENTRE PRO v2.0</span></div>
+        <div class="bsub">CLOSURE DAM 6A &amp; DAM 5 · PAD C EXTENSION STAGE 1 · TUJUH BUKIT – PT BUMI SUKSESINDO</div>
+      </div>
+    </div>
+    <div class="topsp"></div>
+    <span class="chip"><span class="dot"></span> STATUS: ONGOING · TARP ACTIVE</span>
+    <button class="tbtn" onclick="scaleText(-0.08)" title="Perkecil Teks">A-</button>
+    <button class="tbtn" onclick="scaleText(0.08)" title="Perbesar Teks">A+</button>
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <span>Tema</span>
+    </button>
+    <button class="tbtn" onclick="window.print()" title="Cetak / Simpan PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Cetak PDF</span>
+    </button>
+    <button class="tbtn prim" onclick="exportWordReport()" title="Ekspor Laporan Teknis Lengkap ke Microsoft Word (.doc)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Ekspor Word (.doc)</span>
+    </button>
+    <div class="clockbox">
+      <b id="liveTime">--:--:-- WIB</b>
+      <span id="liveDate">14 Desember 2026 · 5 Rajab 1448 H</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO OVERVIEW & 3D TELEMETRY GLOBE -->
+  <section class="hero">
+    <div>
+      <div class="htags">
+        <span class="htag">DAILY REVIEW: 04 – 10 DESEMBER 2026</span>
+        <span class="htag cy">EARTHWORK PACKAGE · PAD C EXT STAGE 1</span>
+        <span class="htag am">QAI SUPERVISI: PT CIPTA HARMONI SELARAS (CHS)</span>
+      </div>
+      <h1>Evaluasi Teknis Penghapusan Fungsi <span class="grad">Bendungan No. 5 &amp; No. 6A</span></h1>
+      <p>Dashboard komando terintegrasi untuk pemantauan volume timbunan Zone C (Day Shift &amp; Night Shift), kemajuan elevasi layer DAM 6A (+39,580 mdpl), progres pembersihan lumpur &amp; dewatering DAM 5 (+24,606 mdpl), instalasi underdrainage, serta radar cuaca ECMWF Windy.</p>
+      <div class="meta-grid">
+        <div class="mitem"><span>Pemilik &amp; Kontraktor</span><b>PT Bumi Suksesindo · PT Sinohydro</b></div>
+        <div class="mitem"><span>Perencana &amp; Supervisi</span><b>Knight Piésold · WSP · PT CHS</b></div>
+        <div class="mitem"><span>Koordinat Tujuh Bukit</span><b>8,5985° LS ; 114,0585° BT (UTM 50S)</b></div>
+      </div>
+    </div>
+    <div class="globe-card">
+      <canvas id="earthCanvas"></canvas>
+      <div class="globe-foot">
+        <span>SITE: <b>BANYUWANGI, JATIM</b></span>
+        <span id="hijriBadge"><b>5 Rajab 1448 H</b></span>
+        <span>TARP: <b style="color:#10b981;">LEVEL 1</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE KPI RIBBON -->
+  <section class="kpis">
+    <div class="kpi">
+      <div class="klbl">Total Zone C (Sep–10 Des)</div>
+      <div class="kval">635.791 m³</div>
+      <div class="ksub">48.141 ritase · Ø 13,21 m³/rit</div>
+    </div>
+    <div class="kpi cy">
+      <div class="klbl">Shift Split (DS vs NS)</div>
+      <div class="kval">45,2% / 54,8%</div>
+      <div class="ksub">DS 287.510 · NS 348.281 m³</div>
+    </div>
+    <div class="kpi vi">
+      <div class="klbl">Elevasi DAM 6 (Layer 80)</div>
+      <div class="kval">+39,580 mdpl</div>
+      <div class="ksub">Naik +12,056 m sejak Sep 2026</div>
+    </div>
+    <div class="kpi am">
+      <div class="klbl">Underdrainage Terpasang</div>
+      <div class="kval">37,44%</div>
+      <div class="ksub">2.649 m dari rencana 7.075 m</div>
+    </div>
+    <div class="kpi rs">
+      <div class="klbl">Cleanup Lumpur DAM 5</div>
+      <div class="kval">40,56%</div>
+      <div class="ksub">176.556 / 435.257 m³ (+18.824)</div>
+    </div>
+    <div class="kpi">
+      <div class="klbl">Elevasi Kerja Lapangan</div>
+      <div class="kval">38,25 / 24,61</div>
+      <div class="ksub">DAM 6A (+38,254) · DAM 5 (+24,606)</div>
+    </div>
+  </section>
+
+  <!-- 8-TAB NAVIGATION -->
+  <nav class="tabbar" role="tablist">
+    <button class="tabbtn active" onclick="switchTab(0, this)"><span class="tabnum">01</span> Ringkasan Eksekutif</button>
+    <button class="tabbtn" onclick="switchTab(1, this)"><span class="tabnum">02</span> Kondisi DAM 6A &amp; DAM 5</button>
+    <button class="tabbtn" onclick="switchTab(2, this)"><span class="tabnum">03</span> DAM 6A &amp; Clean Up (+38,254)</button>
+    <button class="tabbtn" onclick="switchTab(3, this)"><span class="tabnum">04</span> DAM 5 &amp; Clean Up (+24,606)</button>
+    <button class="tabbtn" onclick="switchTab(4, this)"><span class="tabnum">05</span> Bank Soil &amp; Quarry Area</button>
+    <button class="tabbtn" onclick="switchTab(5, this)"><span class="tabnum">06</span> Database Material Movement</button>
+    <button class="tabbtn" onclick="switchTab(6, this)"><span class="tabnum">07</span> Monitoring Elevasi Embankment</button>
+    <button class="tabbtn" onclick="switchTab(7, this)"><span class="tabnum">08</span> Cuaca &amp; Radar Windy (TARP)</button>
+  </nav>
+
+  <!-- ==================== TAB 01: RINGKASAN EKSEKUTIF ==================== -->
+  <section class="pane active" id="pane-0">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>01. Ringkasan Eksekutif HLP Project Summaries (04–10 Des 2026)</h2>
+          <span class="badge b-ok">ONGOING · ACTIVE</span>
+        </div>
+        <p>Laporan Daily Review periode <b>04 hingga 10 Desember 2026</b> merangkum progres paket pekerjaan tanah (<i>Earthwork Package</i>) pada perluasan <b>Heap Leach Pad C Extension Stage 1</b> di Tujuh Bukit, Banyuwangi, yang dilaksanakan oleh PT Sinohydro dengan supervisi QAI oleh <b>PT Cipta Harmoni Selaras (CHS)</b> &amp; WSP untuk <b>PT Bumi Suksesindo</b>.</p>
+        <p>Kegiatan utama meliputi pengupasan tanah pucuk (<i>topsoil</i>), pemuatan material tidak layak (<i>unsuitable</i>) dan lumpur dasar cekungan, pemasangan sistem drainase bawah permukaan (<i>underdrainage</i>) sepanjang <b>2.649 m dari rencana 7.075 m (37,44%)</b>, pembuatan saluran terbuka pemutus tangkapan air sementara (<i>temporary catchment breaker open drainage</i>), serta penimbunan dan pemadatan material struktural Zone C hingga elevasi <b>+39,580 mdpl</b> di DAM 6 (Layer 74–80) dan <b>+24,606 mdpl</b> di DAM 5.</p>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl"><span>Instalasi Underdrainage (2.649 m / 7.075 m)</span><span>37,44%</span></div>
+          <div class="pbar"><div class="pfill" style="width:37.44%"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl"><span>Pembersihan Lumpur &amp; Unsuitable DAM 5 (176.556 / 435.257 m³)</span><span>40,56%</span></div>
+          <div class="pbar"><div class="pfill am" style="width:40.56%"></div></div>
+        </div>
+        <div class="pbar-wrap">
+          <div class="pbar-lbl"><span>Proporsi Produksi Night Shift terhadap Total Zone C (348.281 / 635.791 m³)</span><span>54,78%</span></div>
+          <div class="pbar"><div class="pfill vi" style="width:54.78%"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Matriks Metrik Utama Laporan (04–10 Desember 2026)</h3>
+          <span class="badge b-cy">VERIFIED DATABASE</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Parameter / Metrik Teknis</th><th>Nilai &amp; Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td><b>Periode Pelaporan</b></td><td>04 s/d 10 Desember 2026 (Kumulatif sejak 01 Sep 2026)</td></tr>
+              <tr><td><b>Total Volume Zone C (Sep–10 Des)</b></td><td><b>635.791 m³</b> (48.141 ritase · Ø 13,21 m³/ritase)</td></tr>
+              <tr><td><b>Volume Zone C Day Shift (DS)</b></td><td>287.510 m³ (21.768 ritase · 45,22%)</td></tr>
+              <tr><td><b>Volume Zone C Night Shift (NS)</b></td><td>348.281 m³ (26.373 ritase · 54,78%)</td></tr>
+              <tr><td><b>Produksi Harian Rata-Rata (01–10 Des)</b></td><td>4.596,2 m³/hari (349,7 ritase/hari — alih fokus ke DAM 5)</td></tr>
+              <tr><td><b>Panjang Underdrainage Terpasang</b></td><td>2.649 m dari 7.075 m (37,44% · sisa 4.426 m)</td></tr>
+              <tr><td><b>Cleanup Lumpur &amp; Unsuitable DAM 5</b></td><td>176.556 m³ dari 435.257 m³ (40,56% · mingguan +18.824 m³)</td></tr>
+              <tr><td><b>Elevasi Rata-Rata DAM 6 (Layer 74–80)</b></td><td>39,580 mdpl (rata-rata bulanan Sep–Des: 34,810 mdpl)</td></tr>
+              <tr><td><b>Elevasi Kerja Lapangan (10 Des 2026)</b></td><td>DAM 6A: +38,254 mdpl &nbsp;|&nbsp; DAM 5: +24,606 mdpl</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chd"><h3>Analisis Teknis Terpadu — Ringkasan Eksekutif</h3></div>
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Progres konstruksi fisik pada kedua bendungan berjalan aktif dengan status <i>Ongoing</i>, namun menghadapi tantangan operasional berupa tingginya volume lumpur jenuh air di DAM 5 (masih tersisa <b>59,44% atau 258.701 m³</b>) serta gangguan cuaca hujan yang menuntut tindakan <i>scraping after rain</i> sebelum penghamparan lapisan Zone C berikutnya.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Prioritaskan penyelesaian sisa <b>4.426 m</b> jaringan <i>underdrainage</i> sebelum elevasi timbunan meningkat lebih lanjut agar tekanan air pori dasar cekungan terdrainase sempurna.</li>
+            <li>Percepat pemompaan <i>sump dewatering</i> dan pengangkutan lumpur DAM 5 dengan menambah armada angkut menuju zona dumping lumpur di Bank Soil &amp; Quarry Area.</li>
+            <li>Terapkan protokol inspeksi pasca-hujan (<i>scraping after rain</i>) secara ketat dan dokumentasikan elevasi serta kepadatan tiap layer sebelum penimbunan berikutnya.</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Pekerjaan Pad C Extension Stage 1 menunjukkan capaian volume Zone C sebesar <b>635.791 m³</b> dan elevasi DAM 6 mencapai <b>39,580 mdpl</b>. Keberhasilan tahap berikutnya bergantung pada percepatan pembersihan sisa 59,44% lumpur DAM 5 dan penyelesaian 62,56% sisa jaringan <i>underdrainage</i>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 02: CONDITION DAM 6A & DAM 5 ==================== -->
+  <section class="pane" id="pane-1">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>02. Condition DAM 6A &amp; DAM 5 — Pad C Extension Earthwork</h2>
+          <span class="badge b-warn">MONITORING: ONGOING · DELAY · DISRUPT</span>
+        </div>
+        <p>Pada paket <b>Pad C Extension Stage 1</b>, kondisi aktual DAM 6A dan DAM 5 memperlihatkan pembagian fase konstruksi yang kontras namun saling terintegrasi:</p>
+        <ul>
+          <li><b>Area DAM 6 / 6A (+38,254 mdpl):</b> Pekerjaan telah memasuki tahap penimbunan dan pemadatan struktural (<i>backfill and compaction</i>) material Zone C, pemotongan dan perapian lereng (<i>cut and slope finishing</i>), serta penyelesaian tanggul keliling (<i>perimeter bund-walls</i>).</li>
+          <li><b>Area DAM 5 (+24,606 mdpl):</b> Fokus utama berada pada pembersihan dasar cekungan melalui pemuatan lumpur (<i>mud loading</i>), <i>side casting</i> material lunak, pasokan batu boulder (<i>boulder supply</i>) untuk stabilisasi lantai kerja, dan pengeringan aktif (<i>dewatering</i>).</li>
+          <li><b>Sistem Proteksi Hidrologi:</b> Telah dibangun <i>temporary catchment breaker open drainage</i> serta terpasang <b>2.649 m dari 7.075 m</b> pipa/parit <i>underdrainage</i> (37,44%).</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Indikator Status</th><th>Definisi Operasional &amp; Pemicu Lapangan</th><th>Tingkat Risiko</th></tr></thead>
+            <tbody>
+              <tr><td><b>Ongoing (Aktif)</b></td><td>Penghamparan Zone C, instalasi underdrainage, &amp; loading lumpur berjalan 2 shift (DS/NS).</td><td><span class="badge b-ok">TERKENDALI</span></td></tr>
+              <tr><td><b>Delay (Potensi Tunda)</b></td><td>Sisa 258.701 m³ lumpur DAM 5 &amp; 4.426 m underdrainage berpotensi menahan elevasi timbunan DAM 5.</td><td><span class="badge b-warn">WASPADA</span></td></tr>
+              <tr><td><b>Operational Disrupt</b></td><td>Hujan konvektif menghentikan hauling (&gt;15 mm/jam) dan mewajibkan <i>scraping after rain</i>.</td><td><span class="badge b-bad">MITIGASI TARP</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Penampang Skematik Elevasi &amp; Zona Kerja DAM 6A vs DAM 5</h3>
+          <span class="badge b-cy">Δ ELEVASI: 13,65 m</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gDam6" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#065f46" stop-opacity="0.55"/>
+              </linearGradient>
+              <linearGradient id="gDam5" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#78350f" stop-opacity="0.5"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="50" y1="45" x2="610" y2="45" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+            <text x="10" y="49" fill="#8aa6b8" font-size="10" font-family="monospace">+40m</text>
+            <line x1="50" y1="125" x2="610" y2="125" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+            <text x="10" y="129" fill="#8aa6b8" font-size="10" font-family="monospace">+32m</text>
+            <line x1="50" y1="205" x2="610" y2="205" stroke="#1e3a5f" stroke-dasharray="4 4"/>
+            <text x="10" y="209" fill="#8aa6b8" font-size="10" font-family="monospace">+24m</text>
+            <line x1="50" y1="275" x2="610" y2="275" stroke="#334155"/>
+
+            <!-- DAM 6A Embankment -->
+            <polygon points="75,275 115,62 295,62 335,275" fill="url(#gDam6)" stroke="#34d399" stroke-width="2"/>
+            <rect x="112" y="52" width="186" height="10" rx="2" fill="#38bdf8"/>
+            <text x="205" y="42" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">DAM 6A: +38,254 mdpl (Layer 80: 39,58m)</text>
+            <text x="205" y="140" fill="#ecfdf5" font-size="11" font-weight="bold" text-anchor="middle">Backfill Zone C &amp; Bund-Wall</text>
+            <text x="205" y="158" fill="#a7f3d0" font-size="10" text-anchor="middle">93,3% Penempatan Oktober + Nov</text>
+
+            <!-- Catchment Breaker Channel -->
+            <path d="M335,275 L355,245 L375,275" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="355" y="236" fill="#38bdf8" font-size="9.5" text-anchor="middle" font-family="monospace">Catchment Breaker</text>
+
+            <!-- DAM 5 Basin -->
+            <polygon points="385,275 415,199 575,199 605,275" fill="url(#gDam5)" stroke="#fbbf24" stroke-width="2"/>
+            <!-- Sump Dewatering -->
+            <rect x="515" y="199" width="52" height="16" fill="#0284c7" opacity="0.85"/>
+            <text x="541" y="210" fill="#fff" font-size="8.5" text-anchor="middle" font-family="monospace">SUMP</text>
+            <text x="495" y="186" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">DAM 5: +24,606 mdpl</text>
+            <text x="495" y="238" fill="#fef3c7" font-size="10.5" font-weight="bold" text-anchor="middle">Mud Cleanup (40,56%) &amp; Boulder</text>
+            <text x="495" y="254" fill="#fde68a" font-size="9.5" text-anchor="middle">Sisa Lumpur: 258.701 m³</text>
+
+            <!-- Elevation Delta Arrow -->
+            <line x1="312" y1="62" x2="312" y2="199" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="3 3"/>
+            <rect x="268" y="118" width="88" height="20" rx="4" fill="#4c0519" stroke="#fb7185"/>
+            <text x="312" y="131" fill="#fda4af" font-size="9.5" font-weight="bold" text-anchor="middle" font-family="monospace">ΔH = 13,65 m</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Keberadaan tiga kategori indikator pada matriks pemantauan (<i>Ongoing, Delay, Operational Disrupt</i>) menegaskan bahwa meskipun pekerjaan berjalan terus (<i>Ongoing</i>), potensi keterlambatan (<i>Delay</i>) dan gangguan operasi (<i>Operational Disrupt</i>) tetap mengintai apabila kapasitas <i>dewatering</i> dan saluran pemutus limpasan tidak mengimbangi curah hujan lokal.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Pertahankan integritas <i>temporary catchment breaker open drainage</i> di sekeliling hulu Pad C agar air hujan tidak masuk ke zona kerja DAM 5.</li>
+            <li>Gunakan material boulder terpilih sebagai lapisan penghubung (<i>bridging layer</i>) pada dasar DAM 5 yang masih lunak sebelum penghamparan Zone C.</li>
+            <li>Lakukan pemantauan harian terhadap indikator <i>Delay</i> dan <i>Operational Disrupt</i> dengan mencatat jam henti akibat hujan (<i>rain standby</i>).</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>DAM 6A berada pada fase penimbunan struktural dan penyelesaian bund-wall, sedangkan DAM 5 masih berfokus pada stabilisasi dasar dan dewatering. Penyelesaian 37,44% <i>underdrainage</i> merupakan tonggak penting yang harus terus dipacu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 03: DAM 6A & CLEAN UP ==================== -->
+  <section class="pane" id="pane-2">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>03. Pad C Extension DAM 6A &amp; Clean Up (+38,254 mdpl)</h2>
+          <span class="badge b-ok">9 TITIK OPERASIONAL</span>
+        </div>
+        <p>Pemetaan udara tanggal <b>10 Desember 2026</b> membagi operasi Pad C Extension DAM 6A ke dalam <b>5 zona kerja utama</b> (Slide 4), <b>3 aktivitas kritis pengendalian mutu</b> pada elevasi +38,254 mdpl (Slide 5), serta <b>9 titik operasional</b> Dam 6A Clean Up (Slide 6):</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Kelompok / Nomor Titik</th><th>Aktivitas Lapangan</th><th>Kontrol Mutu (QA/QC)</th></tr></thead>
+            <tbody>
+              <tr><td><b>Titik 1, 2, 4, 6 (Clean Up)</b></td><td>Loading Material Zone C</td><td>Verifikasi gradasi batuan &amp; kadar air optimum (OMC)</td></tr>
+              <tr><td><b>Titik 3, 5, 8 (Clean Up)</b></td><td>Backfill Material Zone C</td><td>Penghamparan lapis demi lapis &amp; uji kepadatan lapangan</td></tr>
+              <tr><td><b>Titik 7 (Clean Up)</b></td><td>Construct Underdrainage</td><td>Kemiringan parit &amp; selimut filter kerikil/geotekstil</td></tr>
+              <tr><td><b>Titik 9 &amp; Zona 1–2</b></td><td>Loading Unsuitable &amp; Selective Material</td><td>Patok batas tegas agar material lapuk tidak tertimbun</td></tr>
+              <tr><td><b>Elevasi +38,254 mdpl</b></td><td><b>Scraping After Rain</b></td><td>Pengikisan min. 5–10 cm lapisan lunak sebelum layer baru</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Peta Interaktif 9 Titik Dam 6A Clean Up (Klik Titik)</h3>
+          <span class="badge b-cy">ELV +38,254 MDPL</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="580" height="270" rx="12" fill="#071a2b" stroke="#1e3a5f"/>
+            <path d="M55,60 Q280,25 535,70 L550,235 Q300,265 50,225 Z" fill="#0d2b45" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="300" y="38" fill="#8aa6b8" font-size="11" text-anchor="middle" font-family="monospace">ORTHOPHOTO LAYOUT — DAM 6A CLEAN UP (10 DESEMBER 2026)</text>
+            <!-- Underdrain line -->
+            <path d="M120,210 L470,185" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+            <!-- 9 Interactive Points -->
+            <g class="pt-node" onclick="selectDam6Pt(1,'Titik 1 — Loading Material Zone C','Pemuatan material struktural Zone C dari stockpile/borrow area menuju zona penghamparan DAM 6A.')"><circle cx="115" cy="95" r="16" fill="#10b981"/><text x="115" y="100" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">1</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(2,'Titik 2 — Loading Material Zone C & Selective','Pemisahan selektif antara material layak Zone C dan kantong tanah lapuk di sektor barat daya.')"><circle cx="195" cy="82" r="16" fill="#10b981"/><text x="195" y="87" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">2</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(3,'Titik 3 — Backfill Material Zone C','Penghamparan dan pemadatan lapisan Zone C dengan vibratory roller pada elevasi +38,254 mdpl.')"><circle cx="285" cy="105" r="16" fill="#38bdf8"/><text x="285" y="110" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">3</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(4,'Titik 4 — Loading Material Zone C','Pengambilan material Zone C sektor tengah untuk suplai timbunan perimeter bund-wall.')"><circle cx="385" cy="88" r="16" fill="#10b981"/><text x="385" y="93" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">4</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(5,'Titik 5 — Backfill Material Zone C','Pemadatan lapis Zone C sektor timur setelah verifikasi Scraping After Rain 5–10 cm.')"><circle cx="475" cy="112" r="16" fill="#38bdf8"/><text x="475" y="117" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">5</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(6,'Titik 6 — Loading Material Zone C','Pemuatan material Zone C dari lereng galian (cut slope) menuju area backfill.')"><circle cx="145" cy="155" r="16" fill="#10b981"/><text x="145" y="160" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">6</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(7,'Titik 7 — Construct Underdrainage','Pemasangan jaringan drainase bawah permukaan (bagian dari 2.649 m terpasang). Wajib disambung sebelum backfill.')"><circle cx="265" cy="195" r="16" fill="#a78bfa"/><text x="265" y="200" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">7</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(8,'Titik 8 — Backfill Material Zone C','Penimbunan struktural Zone C dekat koridor sambungan Pad C Stage 1.')"><circle cx="390" cy="160" r="16" fill="#38bdf8"/><text x="390" y="165" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">8</text></g>
+            <g class="pt-node" onclick="selectDam6Pt(9,'Titik 9 — Loading Unsuitable Material','Pengangkutan material tidak layak (unsuitable) keluar dari tapak timbunan menuju Zona 3 Disposal.')"><circle cx="495" cy="198" r="16" fill="#fb7185"/><text x="495" y="203" fill="#04101c" font-weight="900" font-size="12" text-anchor="middle">9</text></g>
+            <!-- Legend -->
+            <circle cx="45" cy="256" r="6" fill="#10b981"/><text x="56" y="260" fill="#c5dae6" font-size="10">Loading Zone C (1,2,4,6)</text>
+            <circle cx="205" cy="256" r="6" fill="#38bdf8"/><text x="216" y="260" fill="#c5dae6" font-size="10">Backfill Zone C (3,5,8)</text>
+            <circle cx="360" cy="256" r="6" fill="#a78bfa"/><text x="371" y="260" fill="#c5dae6" font-size="10">Underdrain (7)</text>
+            <circle cx="475" cy="256" r="6" fill="#fb7185"/><text x="486" y="260" fill="#c5dae6" font-size="10">Unsuitable (9)</text>
+          </svg>
+          <div class="pt-detail" id="dam6Detail">
+            <b>Titik 3 — Backfill Material Zone C:</b> Penghamparan dan pemadatan lapisan Zone C pada elevasi kerja +38,254 mdpl setelah verifikasi protokol <i>Scraping After Rain</i>. (Klik nomor titik lain pada peta untuk inspeksi).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Pelaksanaan <i>Scraping After Rain</i> di elevasi +38,254 mdpl menunjukkan disiplin pengendalian mutu yang baik untuk mencegah terbentuknya bidang gelincir lemah (<i>soft lens</i>) antar-lapisan timbunan. Namun pemisahan selektif (<i>Loading Selective Material</i>) memerlukan pengawasan geoteknik ketat agar material unsuitable tidak ikut tertimbun.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Pastikan ketebalan <i>scraping after rain</i> minimal <b>5–10 cm</b> pada area yang tergenang air hujan dan lakukan uji kepadatan lapangan (<i>sand cone / nuclear density</i>) ulang sebelum penghamparan.</li>
+            <li>Tandai batas zona Loading Selective Material dan Loading Unsuitable (titik 9) dengan patok warna lapangan agar operator ekskavator tidak mencampur material.</li>
+            <li>Selesaikan sambungan <i>underdrainage</i> di titik 7 sebelum area backfill titik 3, 5, dan 8 menutup alur drainase.</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Area DAM 6A pada elevasi +38,254 mdpl dikendalikan melalui sembilan titik clean-up dan prosedur <i>scraping after rain</i> yang efektif menjaga kualitas kontak antar-lapisan Zone C.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 04: DAM 5 & CLEAN UP ==================== -->
+  <section class="pane" id="pane-3">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>04. Pad C Extension DAM 5 &amp; Clean Up (+24,606 mdpl)</h2>
+          <span class="badge b-warn">MUD CLEANUP: 40,56%</span>
+        </div>
+        <p>Pekerjaan pada Pad C Extension – DAM 5 difokuskan pada pembersihan dan pemuatan endapan lumpur serta material tidak layak yang telah mencapai volume kumulatif <b>176.556 m³</b> (termasuk progres periode berjalan <b>18.824 m³</b>) dari total target rencana <b>435.257 m³ (40,56%)</b>.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Titik Kerja DAM 5 Clean Up</th><th>Kategori Aktivitas</th><th>Keterangan Teknis</th></tr></thead>
+            <tbody>
+              <tr><td><b>Titik 1, 6, 7</b></td><td>Loading Unsuitable Material</td><td>Pengerukan lumpur &amp; sedimen dasar menuju Zona 2/3 Disposal</td></tr>
+              <tr><td><b>Titik 2, 8</b></td><td>Loading Material Zone C</td><td>Suplai material struktural Zone C untuk lantai kerja</td></tr>
+              <tr><td><b>Titik 3 &amp; Titik 4</b></td><td>Construct &amp; Backfill Underdrainage</td><td>Pemasangan pipa &amp; penimbunan material filter bergradasi</td></tr>
+              <tr><td><b>Titik 5</b></td><td>Backfill Material Zone C</td><td>Penghamparan perdana Zone C di atas dasar terkonsolidasi</td></tr>
+              <tr><td><b>Titik 9 &amp; Sump</b></td><td>Temporary Sump Dewatering</td><td>Pengendalian muka air genangan pada elevasi +24,606 mdpl</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Simulator Akselerasi Pembersihan Lumpur DAM 5</h3>
+          <span class="badge b-bad">SISA: 258.701 m³</span>
+        </div>
+        <p style="font-size:0.84rem;">Dengan laju mingguan aktual <b>18.824 m³/minggu</b>, sisa lumpur <b>258.701 m³</b> membutuhkan waktu <b>13,7 minggu</b>. Gunakan slider di bawah untuk mensimulasikan dampak penambahan armada ADT terhadap percepatan jadwal penyelesaian DAM 5:</p>
+        <div class="sim-panel">
+          <div class="sim-row">
+            <label for="mudRateRange"><b>Target Laju Mingguan:</b></label>
+            <input type="range" id="mudRateRange" min="15000" max="40000" step="500" value="18824" oninput="updateMudSim(this.value)">
+            <span class="mono" id="mudRateVal" style="font-weight:800;color:var(--cyan);">18.824 m³/minggu</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;">
+            <div class="mitem"><span>Estimasi Durasi Sisa</span><b id="mudWeeksOut" style="color:var(--amber);">13,7 Minggu</b></div>
+            <div class="mitem"><span>Percepatan Jadwal</span><b id="mudSavedOut" style="color:var(--teal2);">0,0 Minggu (Baseline)</b></div>
+            <div class="mitem"><span>Kebutuhan Ritase/Hari</span><b id="mudTripsOut">204 rit/hari (Ø 13,2 m³)</b></div>
+          </div>
+        </div>
+        <div class="pbar-wrap" style="margin-top:14px;">
+          <div class="pbar-lbl"><span>Progres Terangkat: 176.556 m³ (40,56%)</span><span>Sisa: 258.701 m³ (59,44%)</span></div>
+          <div class="pbar"><div class="pfill am" style="width:40.56%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Dengan laju mingguan 18.824 m³, sisa volume lumpur dan material tidak layak sebesar 258.701 m³ membutuhkan sekitar 13 hingga 14 minggu jika kapasitas angkut tidak ditingkatkan. Selain itu, elevasi DAM 5 (+24,606 mdpl) berada <b>13,65 m lebih rendah</b> daripada DAM 6A (+38,254 mdpl), menjadikannya titik kumpul alami aliran air permukaan dan air tanah.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Tingkatkan kapasitas pompa pada <i>Temporary Sump Dewatering</i> (titik 9) dan sediakan pompa cadangan (<i>standby pump</i>) menghadapi hujan lebat.</li>
+            <li>Evaluasi penambahan ritase truk artikulasi (ADT) untuk loading unsuitable di titik 1, 6, dan 7 agar target pembersihan 435.257 m³ tercapai lebih cepat.</li>
+            <li>Pastikan material <i>backfill underdrainage</i> (titik 4) memenuhi gradasi filter yang dipersyaratkan agar pipa underdrainage tidak tersumbat partikel lumpur halus.</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Pembersihan lumpur DAM 5 telah mencapai 40,56% (176.556 m³) pada elevasi +24,606 mdpl. Pengendalian muka air sump dewatering dan akselerasi pengangkutan sisa 258.701 m³ material tidak layak menjadi faktor penentu jadwal penyelesaian DAM 5.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 05: BANK SOIL & QUARRY AREA ==================== -->
+  <section class="pane" id="pane-4">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>05. Bank Soil and Quarry Area — Segregasi Disposal &amp; Land Clearing</h2>
+          <span class="badge b-ok">4 ZONA TERPISAH</span>
+        </div>
+        <p>Slide 10 mendokumentasikan tata kelola area penimbunan buangan dan sumber material (<i>Bank Soil and Quarry Area</i>) pada tanggal 10 Desember 2026 yang dibagi menjadi <b>empat zona fungsional terpisah</b> guna mencegah kontaminasi silang antar-material:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Zona</th><th>Nama Fungsional</th><th>Peruntukan &amp; Pengendalian Lingkungan</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-ok">ZONA 1</span></td><td><b>Dumping Soil</b></td><td>Konservasi tanah pucuk (<i>topsoil</i>) untuk reklamasi &amp; revegetasi lereng akhir.</td></tr>
+              <tr><td><span class="badge b-bad">ZONA 2</span></td><td><b>Dumping Mud from DAM 5</b></td><td>Sel penampungan khusus lumpur basah jenuh air hasil pengerukan DAM 5.</td></tr>
+              <tr><td><span class="badge b-warn">ZONA 3</span></td><td><b>Dumping Unsuitable</b></td><td>Penimbunan material tanah/batuan lapuk yang tidak memenuhi spesifikasi struktural.</td></tr>
+              <tr><td><span class="badge b-cy">ZONA 4</span></td><td><b>Land Clearing Embankment Area</b></td><td>Pembersihan vegetasi &amp; lapisan permukaan bertahap untuk perluasan tapak embankment.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Diagram Tata Letak Segregasi 4 Zona Disposal</h3>
+          <span class="badge b-warn">KONTROL MUDFLOW &amp; EROSI</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 600 265" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="580" height="245" rx="12" fill="#061624" stroke="#1e3a5f"/>
+            <!-- Zona 1 -->
+            <rect x="30" y="30" width="255" height="90" rx="10" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>
+            <text x="45" y="55" fill="#34d399" font-weight="900" font-size="13">ZONA 1 — DUMPING SOIL</text>
+            <text x="45" y="75" fill="#d1fae5" font-size="11">Bank Konservasi Topsoil (Tanah Pucuk)</text>
+            <text x="45" y="93" fill="#8aa6b8" font-size="9.5">Dilindungi tanggul pemisah agar bebas kontaminasi lumpur</text>
+
+            <!-- Zona 2 -->
+            <rect x="315" y="30" width="255" height="90" rx="10" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2"/>
+            <text x="330" y="55" fill="#fda4af" font-weight="900" font-size="13">ZONA 2 — DUMPING MUD DAM 5</text>
+            <text x="330" y="75" fill="#ffe4e6" font-size="11">Sel Lumpur Basah (Containment Bund)</text>
+            <text x="330" y="93" fill="#8aa6b8" font-size="9.5">Wajib dilengkapi Sediment Trap &amp; Perimeter Drain di hilir</text>
+
+            <!-- Zona 3 -->
+            <rect x="30" y="140" width="255" height="95" rx="10" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="45" y="165" fill="#fbbf24" font-weight="900" font-size="13">ZONA 3 — DUMPING UNSUITABLE</text>
+            <text x="45" y="185" fill="#fef3c7" font-size="11">Material Tanah / Batuan Lapuk Non-Struktural</text>
+            <text x="45" y="203" fill="#8aa6b8" font-size="9.5">Penataan jenjang disposal &amp; pemadatan ringan teratur</text>
+
+            <!-- Zona 4 -->
+            <rect x="315" y="140" width="255" height="95" rx="10" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="330" y="165" fill="#38bdf8" font-weight="900" font-size="13">ZONA 4 — LAND CLEARING AREA</text>
+            <text x="330" y="185" fill="#e0f2fe" font-size="11">Persiapan Lahan Perluasan Tapak Embankment</text>
+            <text x="330" y="203" fill="#8aa6b8" font-size="9.5">Pengupasan bertahap mengikuti jadwal galian</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Penempatan lumpur basah dari DAM 5 (Zona 2) di dekat area timbunan tanah dan lahan terbuka berisiko menimbulkan aliran lumpur (<i>mudflow</i>) atau erosi lereng disposal saat hujan deras apabila tanggul penahan (<i>containment bund</i>) dan saluran drainase keliling disposal tidak dipelihara.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Bangun dan periksa tanggul penahan serta kolam pengendap sedimen (<i>sediment trap</i>) di hilir Zona 2 (Dumping Mud from DAM 5) untuk mencegah limpasan lumpur.</li>
+            <li>Jaga jarak aman dan kemiringan lereng penimbunan antara Zona 1 (Dumping Soil) dan Zona 2 (Dumping Mud) agar tanah pucuk tidak terkontaminasi lumpur.</li>
+            <li>Lakukan pengupasan vegetasi pada Zona 4 (Land Clearing) secara bertahap mengikuti jadwal penggalian agar lahan terbuka tidak tererosi hujan.</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Segregasi disposal menjadi empat zona di Bank Soil and Quarry Area menjaga kemurnian stok topsoil sekaligus melokalisasi lumpur DAM 5 dan material unsuitable secara sistematis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 06: DATABASE MATERIAL MOVEMENT ==================== -->
+  <section class="pane" id="pane-5">
+    <div class="card">
+      <div class="chd">
+        <h2>06. Database Material Movement — Zone C Day Shift &amp; Night Shift</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="tbtn prim" id="fltAll" onclick="filterMovement('ALL')">Semua Shift (635.791 m³)</button>
+          <button class="tbtn" id="fltDS" onclick="filterMovement('DS')">Day Shift (287.510 m³)</button>
+          <button class="tbtn" id="fltNS" onclick="filterMovement('NS')">Night Shift (348.281 m³)</button>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div>
+          <div class="tbl-wrap">
+            <table id="movTable">
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Shift</th>
+                  <th>Rute (Load → Dump)</th>
+                  <th class="num">Ritase</th>
+                  <th class="num">Mult.</th>
+                  <th class="num">Volume Adjust (m³)</th>
+                </tr>
+              </thead>
+              <tbody id="movBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.38);font-size:0.8rem;">
+            <b>Catatan Audit Data (Slide 11):</b> Jumlah baris tabel Night Shift adalah <code>57.697 + 184.061 + 84.452 + 22.070 = 348.281 m³</code> (54,78%), sehingga bila dijumlahkan dengan Day Shift (<code>287.510 m³</code>) menghasilkan Grand Total tepat <b>635.791 m³</b> (48.141 ritase). Teks judul kanan atas Slide 11 tertulis <code>384.281 m³</code> akibat transposisi dua digit dari <code>348.281 m³</code> dan direkomendasikan untuk dikoreksi.
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px;font-size:0.96rem;">Grafik Perbandingan Volume Zone C: Day Shift vs Night Shift</h3>
+          <div class="svg-box">
+            <svg viewBox="0 0 540 275" xmlns="http://www.w3.org/2000/svg">
+              <line x1="55" y1="220" x2="510" y2="220" stroke="#334155" stroke-width="1.5"/>
+              <line x1="55" y1="165" x2="510" y2="165" stroke="#1e3a5f" stroke-dasharray="3 3"/>
+              <line x1="55" y1="110" x2="510" y2="110" stroke="#1e3a5f" stroke-dasharray="3 3"/>
+              <line x1="55" y1="55" x2="510" y2="55" stroke="#1e3a5f" stroke-dasharray="3 3"/>
+              <text x="48" y="223" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">0</text>
+              <text x="48" y="168" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">65k</text>
+              <text x="48" y="113" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">130k</text>
+              <text x="48" y="58" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">195k</text>
+
+              <!-- Sep 2026: DS 49,434 (43px), NS 57,697 (50px) -->
+              <rect x="82" y="177" width="32" height="43" rx="4" fill="#38bdf8"/>
+              <text x="98" y="172" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="monospace">49.4k</text>
+              <rect x="118" y="170" width="32" height="50" rx="4" fill="#10b981"/>
+              <text x="134" y="165" fill="#10b981" font-size="9" text-anchor="middle" font-family="monospace">57.7k</text>
+              <text x="116" y="238" fill="#c5dae6" font-size="10.5" font-weight="bold" text-anchor="middle">Sep 2026</text>
+
+              <!-- Okt 2026: DS 178,332 (155px), NS 184,061 (160px) -->
+              <rect x="192" y="65" width="32" height="155" rx="4" fill="#38bdf8"/>
+              <text x="208" y="59" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="monospace">178.3k</text>
+              <rect x="228" y="60" width="32" height="160" rx="4" fill="#10b981"/>
+              <text x="244" y="54" fill="#10b981" font-size="9" text-anchor="middle" font-family="monospace">184.1k</text>
+              <text x="226" y="238" fill="#c5dae6" font-size="10.5" font-weight="bold" text-anchor="middle">Okt 2026</text>
+
+              <!-- Nov 2026: DS 35,852 (31px), NS 84,452 (73px) -->
+              <rect x="302" y="189" width="32" height="31" rx="4" fill="#38bdf8"/>
+              <text x="318" y="183" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="monospace">35.9k</text>
+              <rect x="338" y="147" width="32" height="73" rx="4" fill="#10b981"/>
+              <text x="354" y="141" fill="#10b981" font-size="9" text-anchor="middle" font-family="monospace">84.5k</text>
+              <text x="336" y="238" fill="#c5dae6" font-size="10.5" font-weight="bold" text-anchor="middle">Nov 2026</text>
+
+              <!-- 01-10 Des 2026: DS 23,892 (21px), NS 22,070 (19px) -->
+              <rect x="412" y="199" width="32" height="21" rx="4" fill="#38bdf8"/>
+              <text x="428" y="193" fill="#38bdf8" font-size="9" text-anchor="middle" font-family="monospace">23.9k</text>
+              <rect x="448" y="201" width="32" height="19" rx="4" fill="#10b981"/>
+              <text x="464" y="195" fill="#10b981" font-size="9" text-anchor="middle" font-family="monospace">22.1k</text>
+              <text x="446" y="238" fill="#c5dae6" font-size="10.5" font-weight="bold" text-anchor="middle">01-10 Des</text>
+
+              <!-- Legend -->
+              <rect x="130" y="253" width="12" height="12" rx="3" fill="#38bdf8"/>
+              <text x="148" y="263" fill="#c5dae6" font-size="10">Day Shift (287.510 m³ · 45,2%)</text>
+              <rect x="315" y="253" width="12" height="12" rx="3" fill="#10b981"/>
+              <text x="333" y="263" fill="#c5dae6" font-size="10">Night Shift (348.281 m³ · 54,8%)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Produktivitas Night Shift (348.281 m³ atau 54,78%) secara konsisten melampaui Day Shift (287.510 m³ atau 45,22%), terutama pada bulan November di mana NS mencapai lebih dari dua kali lipat DS (84.452 m³ vs 35.852 m³). Pada 01–10 Des, rute bergeser dari DAM 6 menuju DAM 5.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Koreksi label teks pada judul Slide 11 dari 384.281 m³ menjadi <b>348.281 m³</b> agar selaras dengan jumlah baris tabel Night Shift dan Grand Total 635.791 m³.</li>
+            <li>Pertahankan pencahayaan dan pengawasan keselamatan kerja pada Night Shift mengingat 54,78% volume Zone C diangkut pada malam hari.</li>
+            <li>Rekonsiliasikan volume <i>truck-count</i> (635.791 m³) dengan hasil survei topografi timbunan (<i>in-place compacted volume</i>) untuk memverifikasi faktor susut (<i>shrinkage factor</i>).</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Total pergerakan material Zone C mencapai <b>635.791 m³</b> (48.141 ritase) dengan puncak pada Oktober 2026 (362.393 m³) dan pergeseran lokasi penimbunan menuju DAM 5 pada Desember 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 07: MONITORING ELEVASI EMBANKMENT ==================== -->
+  <section class="pane" id="pane-6">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>07. Database Monitoring Elevasi Embankments — DAM 6 Stage 1</h2>
+          <span class="badge b-ok">LAYER 01 S/D 80</span>
+        </div>
+        <p>Database Monitoring Elevasi Embankments (Slide 12) merekam kenaikan elevasi rata-rata timbunan pada lokasi <b>Heap Leach PAD C Ext. Stage 1 (PAD C Stage 1 DAM 6)</b> berdasarkan nomor lapisan uji (<i>Layer / Test Number</i>):</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Periode Uji</th>
+                <th>Layer / Test No.</th>
+                <th>Lokasi</th>
+                <th class="num">Elevasi (mdpl)</th>
+                <th class="num">Kenaikan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01–30 Sep 2026</td><td>Layer 01–18 (18 layer)</td><td>PAD C Stage 1 DAM 6</td><td class="num"><b>27,524</b></td><td class="num">Baseline</td></tr>
+              <tr><td>01–31 Okt 2026</td><td>Layer 19–47 (+29 layer)</td><td>PAD C Stage 1 DAM 6</td><td class="num"><b>34,668</b></td><td class="num" style="color:var(--teal2);">+7,144 m</td></tr>
+              <tr><td>01–30 Nov 2026</td><td>Layer 48–73 (+26 layer)</td><td>PAD C Stage 1 DAM 6</td><td class="num"><b>37,470</b></td><td class="num" style="color:var(--teal2);">+2,802 m</td></tr>
+              <tr><td>01–10 Des 2026</td><td>Layer 74–80 (+7 layer)</td><td>PAD C Stage 1 DAM 6</td><td class="num"><b>39,580</b></td><td class="num" style="color:var(--teal2);">+2,110 m</td></tr>
+              <tr class="totrow"><td colspan="3">Monthly Average Value &amp; Total Kenaikan (Layer 01–80)</td><td class="num">34,810 mdpl</td><td class="num">+12,056 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Kurva Progres Elevasi Timbunan DAM 6 Stage 1 (mdpl)</h3>
+          <span class="badge b-cy">Ø ~19,4 CM / LAYER</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 540 265" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="elvArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="55" y1="215" x2="500" y2="215" stroke="#334155"/>
+            <line x1="55" y1="150" x2="500" y2="150" stroke="#1e3a5f" stroke-dasharray="3 3"/>
+            <line x1="55" y1="85" x2="500" y2="85" stroke="#1e3a5f" stroke-dasharray="3 3"/>
+            <line x1="55" y1="35" x2="500" y2="35" stroke="#1e3a5f" stroke-dasharray="3 3"/>
+            <text x="48" y="218" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">25m</text>
+            <text x="48" y="153" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">30m</text>
+            <text x="48" y="88" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">35m</text>
+            <text x="48" y="38" fill="#8aa6b8" font-size="9.5" text-anchor="end" font-family="monospace">40m</text>
+
+            <!-- Monthly Avg dashed line at 34.810 mdpl -> y = 215 - (34.81-25)*12 = 97.3 -->
+            <line x1="55" y1="97" x2="500" y2="97" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="496" y="92" fill="#fbbf24" font-size="9.5" text-anchor="end" font-family="monospace">Avg: 34,810 mdpl</text>
+
+            <!-- Points:
+              Sep: 27.524 -> y = 215 - 2.524*12 = 184.7
+              Okt: 34.668 -> y = 215 - 9.668*12 = 99.0
+              Nov: 37.470 -> y = 215 - 12.470*12 = 65.4
+              Des: 39.580 -> y = 215 - 14.580*12 = 40.0
+            -->
+            <polygon points="105,215 105,185 225,99 345,65 465,40 465,215" fill="url(#elvArea)"/>
+            <polyline points="105,185 225,99 345,65 465,40" fill="none" stroke="#38bdf8" stroke-width="3.2"/>
+
+            <circle cx="105" cy="185" r="6" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+            <text x="105" y="173" fill="#e8f3f9" font-size="10" font-weight="bold" text-anchor="middle" font-family="monospace">27,524</text>
+            <text x="105" y="233" fill="#c5dae6" font-size="10" text-anchor="middle">Sep (L01-18)</text>
+
+            <circle cx="225" cy="99" r="6" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+            <text x="225" y="86" fill="#e8f3f9" font-size="10" font-weight="bold" text-anchor="middle" font-family="monospace">34,668</text>
+            <text x="225" y="233" fill="#c5dae6" font-size="10" text-anchor="middle">Okt (L19-47)</text>
+
+            <circle cx="345" cy="65" r="6" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+            <text x="345" y="52" fill="#e8f3f9" font-size="10" font-weight="bold" text-anchor="middle" font-family="monospace">37,470</text>
+            <text x="345" y="233" fill="#c5dae6" font-size="10" text-anchor="middle">Nov (L48-73)</text>
+
+            <circle cx="465" cy="40" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+            <text x="465" y="27" fill="#38bdf8" font-size="10.5" font-weight="bold" text-anchor="middle" font-family="monospace">39,580</text>
+            <text x="465" y="233" fill="#c5dae6" font-size="10" text-anchor="middle">10 Des (L74-80)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Kenaikan elevasi timbunan DAM 6 sebesar <b>+12,056 m</b> selama 80 layer membuktikan konsistensi penghamparan lapis demi lapis (<i>layer-by-layer compaction</i>) dengan ketebalan padat rata-rata sekitar 15–20 cm per layer. Semakin tinggi tubuh timbunan mendekati +40 mdpl, tegangan vertikal terhadap fondasi lembah meningkat sehingga pembacaan piezometer dan inklinometer wajib diintensifkan.</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Lanjutkan pengujian kepadatan lapangan (<i>field density test</i>) pada setiap layer di atas Layer 80 sebelum memberikan izin penghamparan lapisan berikutnya.</li>
+            <li>Pasang patok pemantauan penurunan permukaan (<i>settlement plate</i>) dan piezometer pada elevasi +40 mdpl untuk memantau disipasi tekanan air pori.</li>
+            <li>Jaga kemiringan melintang permukaan timbunan (<i>cross-fall</i> 2–3%) agar air hujan mengalir cepat ke saluran tepi dan tidak menggenangi permukaan layer.</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Timbunan DAM 6 Stage 1 telah naik +12,056 m dari 27,524 mdpl (Layer 01–18) menjadi <b>39,580 mdpl</b> (Layer 74–80) dengan kualitas ketebalan lapis yang terkendali.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 08: CUACA & RADAR WINDY ==================== -->
+  <section class="pane" id="pane-7">
+    <div class="g2">
+      <div class="card">
+        <div class="chd">
+          <h2>08. Radar Cuaca Windy (ECMWF) — Tujuh Bukit</h2>
+          <span class="badge b-cy">8,5985° LS ; 114,0585° BT</span>
+        </div>
+        <p style="font-size:0.83rem;">Peta interaktif ECMWF Rain &amp; Radar yang dikunci pada koordinat tambang <b>Tujuh Bukit, Pesanggaran, Banyuwangi</b> untuk deteksi dini pergerakan sel hujan dari Samudra Hindia sebelum pergantian Day Shift (06:00 WIB) dan Night Shift (18:00 WIB):</p>
+        <div class="windy-wrap">
+          <iframe title="Radar Cuaca Windy Tujuh Bukit" src="https://embed.windy.com/embed2.html?lat=-8.5985&lon=114.0585&detailLat=-8.5985&detailLon=114.0585&width=650&height=420&zoom=10&level=surface&overlay=rain&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chd">
+          <h3>Simulasi Trigger Action Response Plan (TARP) Cuaca</h3>
+          <span class="badge b-warn" id="tarpBadge">TARP LEVEL 1 · NORMAL</span>
+        </div>
+        <p style="font-size:0.83rem;">Ubah intensitas curah hujan terukur/prakiraan ECMWF untuk melihat protokol tindakan wajib pada <b>DAM 6A</b> dan <b>DAM 5</b>:</p>
+        <div class="sim-panel">
+          <div class="sim-row">
+            <label for="rainSlider"><b>Intensitas Hujan (mm/jam):</b></label>
+            <input type="range" id="rainSlider" min="0" max="30" step="1" value="2" oninput="updateRainTarp(this.value)">
+            <span class="mono" id="rainVal" style="font-weight:800;color:var(--teal2);">2 mm/jam</span>
+          </div>
+          <div id="tarpActionBox" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);font-size:0.82rem;">
+            <b>Status Normal (&lt; 5 mm/jam):</b> Operasi hauling dan pemadatan Zone C berjalan penuh (DS &amp; NS). Lakukan perawatan rutin saluran <i>catchment breaker</i> dan siagakan pompa sump DAM 5.
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>Parameter Meteorologi &amp; Ambang</th><th>Spesifikasi / Protokol Lapangan</th></tr></thead>
+            <tbody>
+              <tr><td><b>Koordinat Titik Pantau</b></td><td>8,5985° LS ; 114,0585° BT (Tujuh Bukit, Banyuwangi)</td></tr>
+              <tr><td><b>Model Prakiraan</b></td><td>ECMWF / Open-Meteo High-Res (Cek 2 jam pra-shift)</td></tr>
+              <tr><td><b>Ambang Waspada (Siaga Pompa)</b></td><td>&gt; 5 mm/jam atau &gt; 20 mm/hari</td></tr>
+              <tr><td><b>Ambang Henti Hauling (TARP)</b></td><td>&gt; 15 mm/jam (jalan licin / visibilitas rendah)</td></tr>
+              <tr><td><b>Tindakan Wajib Pasca-Hujan DAM 6A</b></td><td><i>Scraping After Rain</i> (5–10 cm) &amp; uji kepadatan ulang</td></tr>
+              <tr><td><b>Tindakan Wajib Pasca-Hujan DAM 5</b></td><td>Aktivasi penuh <i>Temporary Sump Dewatering</i> + standby pump</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rsk-grid">
+        <div class="rsk">
+          <h4>Risalah Teknis</h4>
+          <p>Bulan Desember merupakan puncak musim hujan di wilayah Banyuwangi Selatan. Tanpa pemantauan radar Windy yang terintegrasi dengan TARP, hujan konvektif sore atau malam hari dapat menggenangi sump DAM 5 dan menghambat pencapaian target ritase Night Shift (yang menyumbang 54,78% produksi Zone C).</p>
+        </div>
+        <div class="rsk saran">
+          <h4>Saran Teknis</h4>
+          <ol>
+            <li>Lakukan pengecekan radar Windy <b>2 jam sebelum</b> pergantian Day Shift (06:00 WIB) dan Night Shift (18:00 WIB) untuk menentukan prioritas area kerja.</li>
+            <li>Lakukan penggilasan penutup (<i>smooth-drum sealing roll</i>) pada permukaan Zone C di DAM 6A apabila radar Windy menunjukkan sel hujan mendekat dalam 1 jam.</li>
+            <li>Pastikan saluran <i>temporary catchment breaker open drainage</i> bebas dari sumbatan sedimen sebelum hujan turun, dan siagakan operator pompa di sump DAM 5.</li>
+          </ol>
+        </div>
+        <div class="rsk kesimp">
+          <h4>Kesimpulan</h4>
+          <p>Radar cuaca Windy melengkapi laporan harian HLP dengan dimensi peringatan dini meteorologi, sehingga risiko genangan di DAM 5 dan pelunakan lapisan di DAM 6A dapat dimitigasi secara proaktif.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FLOATING AI ENGINEERING CHATBOT -->
+<button class="chat-fab" onclick="toggleChat()">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Asisten AI DAM &amp; Geoteknik</span>
+</button>
+
+<div class="chat-win" id="chatWin">
+  <div class="chat-hd">
+    <span>Asisten Teknis HLP — PT CHS</span>
+    <button onclick="toggleChat()" style="background:none;border:0;color:#fff;font-weight:900;font-size:1.1rem;cursor:pointer;">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="cmsg bot">Halo Pak Mohamad Hartadi! Saya asisten teknis laporan <b>Daily Review Closure DAM 6A &amp; DAM 5 (04–10 Des 2026)</b>. Silakan tanya metrik Zone C, elevasi DAM 6A/5, progres lumpur, underdrainage, atau protokol cuaca TARP.</div>
+  </div>
+  <div class="chat-chips">
+    <button class="cchip" onclick="askBot('Berapa total volume Zone C DS dan NS?')">Volume Zone C DS/NS</button>
+    <button class="cchip" onclick="askBot('Bagaimana progres lumpur DAM 5?')">Progres Lumpur DAM 5</button>
+    <button class="cchip" onclick="askBot('Berapa elevasi DAM 6 Layer 80?')">Elevasi DAM 6</button>
+    <button class="cchip" onclick="askBot('Apa ambang hujan TARP dan tindakan pasca-hujan?')">Protokol Hujan TARP</button>
+  </div>
+  <div class="chat-in">
+    <input type="text" id="chatInput" placeholder="Tanya data teknis DAM 5 / 6A..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">Kirim</button>
+  </div>
+</div>
+
+<script>
+// 1. THEME & TEXT SCALE
+let textScale = 1.0;
+function scaleText(delta) {
+  textScale = Math.min(1.35, Math.max(0.85, +(textScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--ts', textScale);
+}
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  document.documentElement.classList.toggle('dark', !isLight);
+  try { localStorage.setItem('hlp-cc-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+}
+
+// 2. TAB SWITCHING
+function switchTab(idx, btn) {
+  document.querySelectorAll('.pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tabbtn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+// 3. LIVE CLOCK & HIJRI CALENDAR
+function getHijriString(date) {
+  try {
+    return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    }).format(date) + ' H';
+  } catch (e) {
+    return '5 Rajab 1448 H';
+  }
+}
+function updateClock() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).replace(/\./g, ':') + ' WIB';
+  const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const hijriStr = getHijriString(now);
+  document.getElementById('liveTime').textContent = timeStr;
+  document.getElementById('liveDate').textContent = dateStr + ' · ' + hijriStr;
+  document.getElementById('hijriBadge').innerHTML = '<b>' + hijriStr + '</b>';
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// 4. INTERACTIVE 3D WIREFRAME & CONTINENT GLOBE (OFFLINE-SAFE CANVAS)
+(function initGlobe() {
+  const canvas = document.getElementById('earthCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let rot = 1.98; // centered near 114°E Indonesia
+  let dragging = false, lastX = 0;
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+  window.addEventListener('pointerup', () => dragging = false);
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    rot += (e.clientX - lastX) * 0.008;
+    lastX = e.clientX;
+  });
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+    }
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.41;
+
+    // Atmosphere glow
+    const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r * 1.25);
+    grad.addColorStop(0, 'rgba(56,189,248,0.32)');
+    grad.addColorStop(0.7, 'rgba(16,185,129,0.14)');
+    grad.addColorStop(1, 'rgba(4,16,28,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 1.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Globe sphere base
+    ctx.fillStyle = '#061f33';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+
+    // Latitude lines
+    ctx.strokeStyle = 'rgba(56,189,248,0.18)';
+    ctx.lineWidth = 0.9;
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const phi = lat * Math.PI / 180;
+      const y = cy + r * Math.sin(phi);
+      const rx = r * Math.cos(phi);
+      ctx.beginPath();
+      ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Longitude arcs
+    for (let i = 0; i < 12; i++) {
+      const a = rot + (i * Math.PI / 6);
+      const rx = Math.cos(a) * r;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, Math.abs(rx), r, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Tujuh Bukit Marker (-8.6 deg S, 114.06 deg E)
+    const siteLon = (114.06 * Math.PI / 180) + rot;
+    const siteLat = -8.6 * Math.PI / 180;
+    const z = Math.cos(siteLat) * Math.sin(siteLon);
+    if (z > -0.15) {
+      const sx = cx + r * Math.cos(siteLat) * Math.cos(siteLon);
+      const sy = cy - r * Math.sin(siteLat);
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(245,158,11,0.65)';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 9 + Math.sin(Date.now() * 0.006) * 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 9.5px monospace';
+      ctx.fillText('TUJUH BUKIT', sx + 10, sy + 3);
+    }
+
+    ctx.restore();
+    if (!dragging) rot += 0.0045;
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+
+// 5. DAM 6A POINT SELECTOR
+function selectDam6Pt(num, title, desc) {
+  document.getElementById('dam6Detail').innerHTML = '<b>' + title + ':</b> ' + desc;
+}
+
+// 6. MUD CLEANUP ACCELERATION SIMULATOR
+function updateMudSim(val) {
+  const rate = Number(val);
+  const rem = 258701;
+  const baseWeeks = rem / 18824;
+  const newWeeks = rem / rate;
+  const saved = baseWeeks - newWeeks;
+  const tripsPerDay = Math.round((rate / 7) / 13.21);
+  document.getElementById('mudRateVal').textContent = rate.toLocaleString('id-ID') + ' m³/minggu';
+  document.getElementById('mudWeeksOut').textContent = newWeeks.toFixed(1).replace('.', ',') + ' Minggu';
+  document.getElementById('mudSavedOut').textContent = saved >= 0
+    ? 'Lebih cepat ' + saved.toFixed(1).replace('.', ',') + ' minggu'
+    : 'Lebih lambat ' + Math.abs(saved).toFixed(1).replace('.', ',') + ' minggu';
+  document.getElementById('mudTripsOut').textContent = tripsPerDay + ' rit/hari (Ø 13,21 m³)';
+}
+
+// 7. MATERIAL MOVEMENT DATABASE FILTER
+const movData = [
+  { p: '01–30 Sep 2026', s: 'DS', r: 'DAM 6 → DAM 6', rit: 3745, mult: '2,455', vol: 49434 },
+  { p: '01–31 Okt 2026', s: 'DS', r: 'DAM 6 → DAM 6', rit: 13510, mult: '10,586', vol: 178332 },
+  { p: '01–30 Nov 2026', s: 'DS', r: 'DAM 6 → DAM 6', rit: 2688, mult: '5,626', vol: 35852 },
+  { p: '01–10 Des 2026', s: 'DS', r: 'EXT PAD C STAGE 1 → DAM 5', rit: 1825, mult: '1,439', vol: 23892 },
+  { p: '01–30 Sep 2026', s: 'NS', r: 'DAM 6 → DAM 6', rit: 4371, mult: '2,178', vol: 57697 },
+  { p: '01–31 Okt 2026', s: 'NS', r: 'DAM 6 → DAM 6', rit: 13944, mult: '10,864', vol: 184061 },
+  { p: '01–30 Nov 2026', s: 'NS', r: 'DAM 6 → DAM 6', rit: 6386, mult: '4,740', vol: 84452 },
+  { p: '01–10 Des 2026', s: 'NS', r: 'EXT PAD C STAGE 1 → DAM 5', rit: 1672, mult: '1,096', vol: 22070 }
+];
+function filterMovement(mode) {
+  ['fltAll', 'fltDS', 'fltNS'].forEach(id => document.getElementById(id).classList.remove('prim'));
+  if (mode === 'ALL') document.getElementById('fltAll').classList.add('prim');
+  if (mode === 'DS') document.getElementById('fltDS').classList.add('prim');
+  if (mode === 'NS') document.getElementById('fltNS').classList.add('prim');
+
+  const rows = mode === 'ALL' ? movData : movData.filter(d => d.s === mode);
+  let totRit = 0, totVol = 0;
+  let html = '';
+  rows.forEach(d => {
+    totRit += d.rit;
+    totVol += d.vol;
+    const bClass = d.s === 'DS' ? 'b-cy' : 'b-ok';
+    html += `<tr>
+      <td>${d.p}</td>
+      <td><span class="badge ${bClass}">${d.s}</span></td>
+      <td>${d.r}</td>
+      <td class="num">${d.rit.toLocaleString('id-ID')}</td>
+      <td class="num">${d.mult}</td>
+      <td class="num"><b>${d.vol.toLocaleString('id-ID')}</b></td>
+    </tr>`;
+  });
+  html += `<tr class="totrow">
+    <td colspan="3">TOTAL (${mode === 'ALL' ? 'DS + NS' : mode})</td>
+    <td class="num">${totRit.toLocaleString('id-ID')}</td>
+    <td class="num">—</td>
+    <td class="num">${totVol.toLocaleString('id-ID')} m³</td>
+  </tr>`;
+  document.getElementById('movBody').innerHTML = html;
+}
+filterMovement('ALL');
+
+// 8. WINDY RAIN TARP SIMULATOR
+function updateRainTarp(val) {
+  const mm = Number(val);
+  document.getElementById('rainVal').textContent = mm + ' mm/jam';
+  const badge = document.getElementById('tarpBadge');
+  const box = document.getElementById('tarpActionBox');
+  if (mm > 15) {
+    badge.className = 'badge b-bad';
+    badge.textContent = 'TARP LEVEL 3 · STOP HAULING';
+    box.style.background = 'rgba(251,113,133,0.15)';
+    box.style.borderColor = 'rgba(251,113,133,0.5)';
+    box.innerHTML = '<b>HENTI HAULING (&gt; 15 mm/jam):</b> Hentikan seluruh lalu lintas ADT karena jalan licin &amp; visibilitas rendah. Operasikan penuh seluruh pompa <i>Temporary Sump Dewatering</i> DAM 5. Setelah hujan reda, wajib <b>Scraping After Rain (5–10 cm)</b> &amp; uji kepadatan ulang di DAM 6A.';
+  } else if (mm > 5) {
+    badge.className = 'badge b-warn';
+    badge.textContent = 'TARP LEVEL 2 · SIAGA POMPA';
+    box.style.background = 'rgba(245,158,11,0.15)';
+    box.style.borderColor = 'rgba(245,158,11,0.5)';
+    box.innerHTML = '<b>WASPADA HUJAN (&gt; 5 mm/jam):</b> Lakukan <i>smooth-drum sealing roll</i> pada permukaan Zone C DAM 6A, bersihkan alur <i>temporary catchment breaker</i>, dan siagakan operator pompa cadangan di sump DAM 5.';
+  } else {
+    badge.className = 'badge b-ok';
+    badge.textContent = 'TARP LEVEL 1 · NORMAL';
+    box.style.background = 'rgba(16,185,129,0.12)';
+    box.style.borderColor = 'rgba(16,185,129,0.4)';
+    box.innerHTML = '<b>Status Normal (&lt; 5 mm/jam):</b> Operasi hauling dan pemadatan Zone C berjalan penuh (DS &amp; NS). Lakukan perawatan rutin saluran <i>catchment breaker</i> dan siagakan pompa sump DAM 5.';
+  }
+}
+
+// 9. FLOATING AI TECHNICAL CHATBOT
+function toggleChat() {
+  document.getElementById('chatWin').classList.toggle('open');
+}
+function askBot(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  const body = document.getElementById('chatBody');
+  body.innerHTML += `<div class="cmsg usr">${q}</div>`;
+  inp.value = '';
+
+  const ql = q.toLowerCase();
+  let ans = 'Berdasarkan laporan <b>Daily Review Closure DAM 6A &amp; DAM 5 (04–10 Des 2026)</b>: total Zone C mencapai <b>635.791 m³</b> (48.141 ritase), elevasi DAM 6 mencapai <b>39,580 mdpl</b> (Layer 80), underdrainage <b>37,44%</b> (2.649/7.075 m), dan cleanup lumpur DAM 5 <b>40,56%</b> (176.556/435.257 m³).';
+  if (ql.includes('zone c') || ql.includes('shift') || ql.includes('ritase') || ql.includes('volume')) {
+    ans = 'Total pergerakan Zone C (01 Sep – 10 Des 2026) adalah <b>635.791 m³</b> (48.141 ritase, rata-rata 13,21 m³/ritase):<br>• <b>Day Shift (DS):</b> 287.510 m³ (21.768 ritase · 45,22%)<br>• <b>Night Shift (NS):</b> 348.281 m³ (26.373 ritase · 54,78%)<br>• <b>01–10 Des 2026:</b> 45.962 m³ (4.596,2 m³/hari) dialihkan dari EXT PAD C STAGE 1 menuju DAM 5.';
+  } else if (ql.includes('lumpur') || ql.includes('mud') || ql.includes('dam 5')) {
+    ans = 'Pada area <b>DAM 5 (+24,606 mdpl)</b>, pembersihan lumpur &amp; unsuitable mencapai <b>176.556 m³</b> (mingguan +18.824 m³) dari target <b>435.257 m³ (40,56%)</b>. Sisa <b>258.701 m³ (59,44%)</b> memerlukan ±13,7 minggu pada laju saat ini, sehingga penambahan armada ADT &amp; pompa sump dewatering sangat disarankan.';
+  } else if (ql.includes('elevasi') || ql.includes('dam 6') || ql.includes('layer')) {
+    ans = 'Monitoring elevasi timbunan <b>DAM 6 Stage 1</b> naik total <b>+12,056 m</b> melintasi 80 layer:<br>• Sep (L01–18): <b>27,524 mdpl</b><br>• Okt (L19–47): <b>34,668 mdpl</b> (+7,144 m)<br>• Nov (L48–73): <b>37,470 mdpl</b> (+2,802 m)<br>• 01–10 Des (L74–80): <b>39,580 mdpl</b> (+2,110 m)<br>• Rata-rata bulanan: <b>34,810 mdpl</b>. Elevasi kerja lapangan DAM 6A tercatat <b>+38,254 mdpl</b>.';
+  } else if (ql.includes('hujan') || ql.includes('tarp') || ql.includes('windy') || ql.includes('cuaca')) {
+    ans = 'Protokol <b>Cuaca Windy (ECMWF) &amp; TARP</b> di Tujuh Bukit (8,5985° LS; 114,0585° BT):<br>• <b>Waspada (&gt;5 mm/jam atau &gt;20 mm/hari):</b> Siaga pompa sump &amp; <i>sealing roll</i> permukaan Zone C.<br>• <b>Henti Hauling (&gt;15 mm/jam):</b> Stop hauling karena jalan licin.<br>• <b>Pasca-Hujan:</b> Wajib <i>Scraping After Rain</i> (5–10 cm) &amp; uji kepadatan ulang di DAM 6A serta aktivasi penuh sump dewatering DAM 5.';
+  } else if (ql.includes('underdrain')) {
+    ans = 'Panjang jaringan <b>underdrainage</b> terpasang mencapai <b>2.649 m</b> dari total rencana <b>7.075 m (37,44%)</b>, menyisakan <b>4.426 m (62,56%)</b> yang wajib diprioritaskan sebelum penimbunan lapisan atas menutup jalur drainase.';
+  }
+
+  setTimeout(() => {
+    body.innerHTML += `<div class="cmsg bot">${ans}</div>`;
+    body.scrollTop = body.scrollHeight;
+  }, 180);
+}
+
+// 10. EXPORT COMPLETE REPORT TO MICROSOFT WORD (.DOC)
+function exportWordReport() {
+  const nowStr = document.getElementById('liveDate').textContent;
+  const wordHtml = `
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>HLP Project Summaries - Laporan Lengkap 04-10 Des 2026</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; line-height: 1.5; }
+    h1 { font-size: 16pt; color: #0f172a; border-bottom: 2px solid #0f766e; padding-bottom: 4pt; }
+    h2 { font-size: 13pt; color: #0f766e; border-bottom: 1px solid #cbd5e1; margin-top: 14pt; }
+    table { width: 100%; border-collapse: collapse; margin: 8pt 0; }
+    th { background: #0f766e; color: #ffffff; padding: 5pt 6pt; border: 1px solid #0f766e; font-size: 10pt; }
+    td { padding: 4.5pt 6pt; border: 1px solid #cbd5e1; font-size: 10pt; }
+    .box { background: #f1f5f9; border-left: 3pt solid #0284c7; padding: 6pt 9pt; margin: 6pt 0; }
+  </style></head>
+  <body>
+    <p style="font-size:9pt;font-weight:bold;color:#0f766e;">PT BUMI SUKSESINDO • PT CIPTA HARMONI SELARAS • TUJUH BUKIT</p>
+    <h1>HLP Project Summaries — Daily Review Closure DAM 6A &amp; DAM 5 (04–10 Desember 2026)</h1>
+    <p style="font-size:9.5pt;color:#475569;">Laporan Teknis Lengkap (Semua Tab Topik + Cuaca Windy) • Dicetak: ${nowStr}</p>
+
+    <h2>01. Ringkasan Eksekutif HLP Project Summaries (04–10 Des 2026)</h2>
+    <p>Laporan Daily Review periode 04 hingga 10 Desember 2026 merangkum progres paket pekerjaan tanah (Earthwork Package) pada perluasan Heap Leach Pad C Extension Stage 1 di Tujuh Bukit, Banyuwangi, yang dilaksanakan oleh PT Cipta Harmoni Selaras (CHS) untuk PT Bumi Suksesindo (Merdeka Copper Gold).</p>
+    <table>
+      <tr><th>Metrik</th><th>Nilai</th></tr>
+      <tr><td><b>Periode laporan</b></td><td>04 s/d 10 Desember 2026</td></tr>
+      <tr><td><b>Total volume Zone C (Sep–10 Des)</b></td><td>635.791 m³ (48.141 ritase)</td></tr>
+      <tr><td><b>Volume Zone C Day Shift (DS)</b></td><td>287.510 m³ (21.768 ritase · 45,22%)</td></tr>
+      <tr><td><b>Volume Zone C Night Shift (NS)</b></td><td>348.281 m³ (26.373 ritase · 54,78%)</td></tr>
+      <tr><td><b>Panjang underdrainage terpasang</b></td><td>2.649 m dari 7.075 m (37,44%)</td></tr>
+      <tr><td><b>Cleanup lumpur &amp; unsuitable DAM 5</b></td><td>176.556 m³ dari 435.257 m³ (40,56%)</td></tr>
+      <tr><td><b>Elevasi rata-rata DAM 6 (Layer 74–80)</b></td><td>39,580 mdpl (rata-rata bulanan 34,810 mdpl)</td></tr>
+      <tr><td><b>Elevasi kerja lapangan DAM 6A / DAM 5</b></td><td>+38,254 mdpl / +24,606 mdpl</td></tr>
+    </table>
+    <div class="box"><b>Risalah Teknis:</b> Progres konstruksi fisik pada kedua bendungan berjalan aktif dengan status Ongoing, namun menghadapi tantangan operasional berupa tingginya volume lumpur jenuh air di DAM 5 (tersisa 59,44% atau 258.701 m³) serta gangguan cuaca hujan yang menuntut tindakan scraping after rain sebelum penghamparan lapisan Zone C berikutnya.</div>
+    <div class="box"><b>Saran Teknis:</b> (1) Prioritaskan penyelesaian sisa 4.426 m jaringan underdrainage; (2) Percepat pemompaan sump dewatering dan pengangkutan lumpur DAM 5 dengan menambah armada angkut; (3) Terapkan protokol inspeksi pasca-hujan (scraping after rain) secara ketat.</div>
+    <div class="box"><b>Kesimpulan:</b> Pekerjaan Pad C Extension Stage 1 mencapai volume Zone C 635.791 m³ dan elevasi DAM 6 39,580 mdpl. Keberhasilan tahap berikutnya bergantung pada percepatan pembersihan sisa 59,44% lumpur DAM 5 dan penyelesaian 62,56% sisa underdrainage.</div>
+
+    <h2>02. Condition DAM 6A &amp; DAM 5 — Pad C Extension Earthwork Package</h2>
+    <p>DAM 6A berada pada fase penimbunan dan pemadatan Zone C serta penyelesaian perimeter bund-walls, sedangkan DAM 5 berfokus pada mud loading, side casting, boulder supply, dan dewatering.</p>
+
+    <h2>03. Pad C Extension DAM 6A &amp; Dam 6A Clean Up (Elv +38,254 mdpl)</h2>
+    <p>Pemetaan udara 10 Desember 2026 mencatat 5 zona kerja utama dan 9 titik Dam 6A Clean Up (Titik 1,2,4,6 Loading Zone C; Titik 3,5,8 Backfill Zone C; Titik 7 Underdrainage; Titik 9 Loading Unsuitable) serta protokol wajib Scraping After Rain minimal 5–10 cm.</p>
+
+    <h2>04. Pad C Extension DAM 5 &amp; Dam 5 Clean Up (Elv +24,606 mdpl)</h2>
+    <p>Pembersihan lumpur &amp; unsuitable DAM 5 mencapai 176.556 m³ (mingguan 18.824 m³) dari 435.257 m³ (40,56%), menyisakan 258.701 m³ (59,44%) pada elevasi +24,606 mdpl dengan 9 titik operasional termasuk Temporary Sump Dewatering.</p>
+
+    <h2>05. Bank Soil and Quarry Area — Segregasi Disposal &amp; Land Clearing</h2>
+    <p>Tata kelola disposal dibagi menjadi 4 zona terpisah: Zona 1 Dumping Soil, Zona 2 Dumping Mud from DAM 5, Zona 3 Dumping Unsuitable, dan Zona 4 Land Clearing Embankment Area.</p>
+
+    <h2>06. Database Material Movement — Zone C Day Shift &amp; Night Shift</h2>
+    <table>
+      <tr><th>Periode</th><th>Shift</th><th>Rute</th><th>Ritase</th><th>Multiplier</th><th>Volume Adjust (m³)</th></tr>
+      <tr><td>01–30 Sep 2026</td><td>DS</td><td>DAM 6 → DAM 6</td><td>3.745</td><td>2,455</td><td>49.434</td></tr>
+      <tr><td>01–31 Okt 2026</td><td>DS</td><td>DAM 6 → DAM 6</td><td>13.510</td><td>10,586</td><td>178.332</td></tr>
+      <tr><td>01–30 Nov 2026</td><td>DS</td><td>DAM 6 → DAM 6</td><td>2.688</td><td>5,626</td><td>35.852</td></tr>
+      <tr><td>01–10 Des 2026</td><td>DS</td><td>EXT PAD C STAGE 1 → DAM 5</td><td>1.825</td><td>1,439</td><td>23.892</td></tr>
+      <tr><td>01–30 Sep 2026</td><td>NS</td><td>DAM 6 → DAM 6</td><td>4.371</td><td>2,178</td><td>57.697</td></tr>
+      <tr><td>01–31 Okt 2026</td><td>NS</td><td>DAM 6 → DAM 6</td><td>13.944</td><td>10,864</td><td>184.061</td></tr>
+      <tr><td>01–30 Nov 2026</td><td>NS</td><td>DAM 6 → DAM 6</td><td>6.386</td><td>4,740</td><td>84.452</td></tr>
+      <tr><td>01–10 Des 2026</td><td>NS</td><td>EXT PAD C STAGE 1 → DAM 5</td><td>1.672</td><td>1,096</td><td>22.070</td></tr>
+      <tr><td colspan="3"><b>GRAND TOTAL (DS + NS)</b></td><td><b>48.141</b></td><td>—</td><td><b>635.791 m³</b></td></tr>
+    </table>
+
+    <h2>07. Database Monitoring Elevasi Embankments — DAM 6 Stage 1</h2>
+    <table>
+      <tr><th>Periode</th><th>Layer / Test No.</th><th>Lokasi</th><th>Elevasi (mdpl)</th></tr>
+      <tr><td>01–30 Sep 2026</td><td>01–18</td><td>PAD C Stage 1 DAM 6</td><td>27,524 mdpl</td></tr>
+      <tr><td>01–31 Okt 2026</td><td>19–47</td><td>PAD C Stage 1 DAM 6</td><td>34,668 mdpl (+7,144 m)</td></tr>
+      <tr><td>01–30 Nov 2026</td><td>48–73</td><td>PAD C Stage 1 DAM 6</td><td>37,470 mdpl (+2,802 m)</td></tr>
+      <tr><td>01–10 Des 2026</td><td>74–80</td><td>PAD C Stage 1 DAM 6</td><td>39,580 mdpl (+2,110 m)</td></tr>
+      <tr><td colspan="3"><b>Monthly Average Value / Total Kenaikan</b></td><td><b>34,810 mdpl (+12,056 m)</b></td></tr>
+    </table>
+
+    <h2>08. Evaluasi Cuaca &amp; Radar Peta Windy — Dampak Terhadap Konstruksi HLP</h2>
+    <p>Koordinat pantau: 8,5985° LS ; 114,0585° BT (ECMWF High-Res). Ambang hujan waspada: &gt; 5 mm/jam atau &gt; 20 mm/hari; ambang henti hauling (TARP): &gt; 15 mm/jam. Tindakan pasca-hujan: Scraping After Rain di DAM 6A dan aktivasi penuh Temporary Sump Dewatering di DAM 5.</p>
+  </body></html>`;
+
+  const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'HLP_Project_Summaries_Laporan_Lengkap_04_10_Des_2026.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
