@@ -2238,6 +2238,14 @@ html.light #secChip.alert{color:#9f1239;border-color:rgba(225,29,72,.5);backgrou
 #secAlert{z-index:99900 !important}
 </style>
 
+
+<style id="tab10_chat_fix_css">
+#tab-chat .chatLog{max-height:620px;overflow-y:auto;scroll-behavior:smooth;position:relative}
+#chatTopics button{transition:.18s ease}
+#chatTopics button:hover{border-color:rgba(56,189,248,.6) !important;background:rgba(14,116,144,.25) !important;transform:translateX(2px)}
+#chatTopics button.tpActive{border-color:#38bdf8 !important;background:linear-gradient(90deg,rgba(14,165,233,.28),rgba(16,185,129,.16)) !important;box-shadow:0 0 14px rgba(56,189,248,.22)}
+.chatCard.chatCardActive{border-color:#38bdf8 !important;box-shadow:0 0 0 2px rgba(56,189,248,.38),0 14px 32px rgba(0,0,0,.45)}
+</style>
 </head>
 <body>
 
@@ -3673,6 +3681,55 @@ const TOPICS = [
     {l:'Permukaan Timbunan DAM 6A (+38,3 mdpl)',v:76,c:'#0891b2'},
     {l:'Bank Soil & Mud Disposal Quarry',v:72,c:'#6d28d9'}
   ]}
+},
+{
+  id:'09', slug:'Stabilitas_Lereng_Heap_Leach', tag:'TAB 11 · GEOTEKNIK',
+  t:'Stabilitas Lereng & Simulasi Heap Leach (Multi-Lift 1 : 3)',
+  keys:['stabilitas','lereng','bishop','fellenius','janbu','swedish','heap leach','nacn','pls','tarp','obe','mde','geomembran','terzaghi','faktor keamanan','fk'],
+  pen:[
+    'Modul Tab 11 mengintegrasikan pemodelan geometri multi-lift dengan berm pada kemiringan acuan 1 : 3 (tinggi 35 m, 5 lift, berm 8 m, c′ 15 kPa, φ′ 32°) dan lima metode kesetimbangan batas: Bishop disederhanakan, Fellenius, Janbu, Swedish Circle, serta Lereng Tak Terbatas pada satu bidang gelincir kritis yang sama.',
+    'Setiap kandidat busur lingkaran kritis disaring agar tetap berada di dalam tubuh timbunan (tidak menembus dasar pad, kaki, maupun puncak) sehingga evaluasi fokus pada stabilitas struktural timbunan. Selain itu, dilakukan pemeriksaan interface geomembran (δ 24°, cₐ 2 kPa) dan daya dukung fondasi Terzaghi.',
+    'Simulasi operasi Heap Leach memantau kenaikan tinggi timbunan dan muka air terperangkap (h_w) akibat penyiraman larutan NaCN yang menghasilkan PLS. Pada kondisi acuan 1 : 3, faktor keamanan statik Bishop mencapai 2,75 (batas ≥ 1,50), gempa OBE 1,93 (≥ 1,20), dan gempa MDE 1,25 (≥ 1,10) dengan h_w 0,60 m (aman di bawah ambang TARP 1,00 m).'
+  ],
+  ris:'Dengan geometri 1 : 3, seluruh 10 kriteria geoteknik dan hidrolik terpenuhi (FK statik Bishop 2,75, OBE 1,93, MDE 1,25, h_w 0,60 m). Rasio permeabilitas k dan laju penyiraman NaCN menjadi pengendali utama kenaikan tekanan air pori di atas liner geomembran.',
+  saran:[
+    'Pertahankan muka air terperangkap h_w ≤ 1,00 m (ambang TARP Level 1); bila melampaui 1,00 m, hentikan penyiraman NaCN sementara dan aktifkan pompa/perbaikan drainase bawah.',
+    'Pastikan pemadatan Zone C dan perlindungan lapisan bedding geomembran memenuhi spesifikasi QA/QC agar kuat geser interface tidak turun di bawah δ 24°.',
+    'Lakukan pemantauan rutin piezometer, inklinometer, dan prisma geodetik terutama pada transisi musim hujan lebat atau pasca kejadian gempa.',
+    'Uji sensitivitas parameter kuat geser (c′, φ′) dan permeabilitas (k) pada Tab 11 sebelum menambah tinggi lift melampaui rencana 35 m.'
+  ],
+  kes:'Konfigurasi multi-lift 1 : 3 dinyatakan AMAN untuk kondisi statik maupun seismik OBE/MDE dengan syarat kontrol drainase h_w ≤ 1,00 m dan pemantauan instrumen geoteknik dijalankan disiplin.',
+  chart:{type:'bars',title:'Perbandingan Faktor Keamanan (FK) Acuan 1 : 3',unit:'FK',rows:[
+    {l:'Bishop Statik (batas ≥ 1,50)',v:2.75,c:'#10b981'},
+    {l:'Bishop 3D (koreksi ujung)',v:2.70,c:'#06b6d4'},
+    {l:'Fellenius (konservatif)',v:2.62,c:'#0891b2'},
+    {l:'Janbu (koreksi f0)',v:2.61,c:'#38bdf8'},
+    {l:'Bishop Gempa OBE (≥ 1,20)',v:1.93,c:'#f59e0b'},
+    {l:'Bishop Gempa MDE (≥ 1,10)',v:1.25,c:'#a855f7'}
+  ]}
+},
+{
+  id:'10', slug:'Peta_Google_Earth_Tujuh_Bukit', tag:'TAB 12 · SPASIAL 3D',
+  t:'Peta Google Earth & Pemantauan Spasial Area Tujuh Bukit',
+  keys:['google earth','peta','koordinat','satelit','spasial','tujuh bukit','3d','elevasi','tab 12'],
+  pen:[
+    'Tab 12 mengintegrasikan tampilan satelit Google Earth yang terfokus pada kawasan operasi HLP Tujuh Bukit, Banyuwangi (koordinat pusat -8.61478879° LS, 114.0446997° BT, elevasi kamera 369,8 m, jarak pandang 8,48 km, sudut kemiringan 45°) untuk mempermudah orientasi makro proyek.',
+    'Visualisasi spasial ini melengkapi peta overlay geologi Pad C Extension DAM 6A (+38,254 mdpl) dan DAM 5 (+24,606 mdpl) pada Tab 03 dan Tab 04, sehingga tim dapat membandingkan posisi timbunan, quarry bank soil, jalur angkut, serta alur drainase permukaan dalam satu layar.',
+    'Pengguna dapat memanfaatkan mode tampilan satelit, zoom, dan layar penuh untuk koordinasi harian antara tim geoteknik, survei, konstruksi earthwork, dan pengawasan lingkungan.'
+  ],
+  ris:'Integrasi koordinat pusat -8.6148° LS, 114.0447° BT menyatukan data elevasi lapangan (DAM 6A +38,254 mdpl, DAM 5 +24,606 mdpl) dengan konteks topografi regional dan daerah tangkapan air Tujuh Bukit.',
+  saran:[
+    'Gunakan kombinasi Tab 12 (Google Earth) dengan peta overlay geologi Tab 03 & Tab 04 saat melakukan briefing harian lokasi loading dan backfill.',
+    'Catat perubahan batas area clearing, kolam dewatering, dan akses jalan tambang berdasarkan pembaruan citra satelit dan foto drone terbaru.',
+    'Pastikan tautan dibuka di peramban yang mendukung WebGL/iframe; jika embed dibatasi kebijakan jaringan, gunakan tombol buka langsung di tab baru Google Earth.'
+  ],
+  kes:'Peta Google Earth pada Tab 12 memberikan konteks spasial 3D yang krusial untuk memverifikasi tata letak Pad C Extension DAM 6A, DAM 5, quarry, dan jalur drainase terhadap bentang alam Tujuh Bukit.',
+  chart:{type:'bars',title:'Referensi Elevasi & Parameter Spasial Tujuh Bukit',unit:'m',rows:[
+    {l:'Elevasi Kamera Google Earth',v:369.8,c:'#38bdf8'},
+    {l:'Elevasi DAM 6A (+38,25 mdpl)',v:38.25,c:'#10b981'},
+    {l:'Elevasi DAM 5 (+24,61 mdpl)',v:24.61,c:'#f59e0b'},
+    {l:'Tinggi Acuan Lereng Tab 11',v:35.0,c:'#a855f7'}
+  ]}
 }
 ];
 
@@ -4100,30 +4157,99 @@ function sourceLinks(q){
   </div>`;
 }
 
+function topicVisualSvg(tp){
+  const id = String(tp.id || '01');
+  if(id === '09'){
+    return `<svg viewBox="0 0 460 155" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:rgba(4,18,30,.72);display:block;margin:6px 0">
+      <defs><linearGradient id="slg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0ea5e9" stop-opacity=".22"/><stop offset="1" stop-color="#10b981" stop-opacity=".08"/></linearGradient></defs>
+      <rect x="0" y="128" width="460" height="27" fill="rgba(100,116,139,.25)"/>
+      <polyline points="20,128 70,128 110,108 135,108 175,88 200,88 240,68 265,68 305,48 330,48 370,28 440,28" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <polygon points="70,128 110,108 135,108 175,88 200,88 240,68 265,68 305,48 330,48 370,28 440,28 440,128" fill="url(#slg${id})"/>
+      <path d="M98,118 Q210,136 335,44" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="235" cy="18" r="3" fill="#f59e0b"/><text x="242" y="21" fill="#fcd34d" font-size="9" font-family="monospace">Busur Kritis Bishop (FK 2,75)</text>
+      <line x1="70" y1="128" x2="440" y2="128" stroke="#10b981" stroke-width="2.5"/>
+      <text x="16" y="20" fill="#7dd3fc" font-size="9.5" font-weight="700" font-family="monospace">MULTI-LIFT 1 : 3 &bull; 5 LIFT &bull; H = 35 m &bull; BERM 8 m</text>
+      <text x="275" y="121" fill="#6ee7b7" font-size="8.5" font-family="monospace">Liner Geomembran (&delta; 24&deg;, h_w 0,60 m &le; TARP 1,0 m)</text>
+      <text x="16" y="146" fill="#94a3b8" font-size="8.5" font-family="monospace">Fondasi Terzaghi &bull; OBE 1,93 (&ge;1,20) &bull; MDE 1,25 (&ge;1,10)</text>
+    </svg>`;
+  }
+  if(id === '10'){
+    return `<svg viewBox="0 0 460 155" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:radial-gradient(circle at 55% 48%,rgba(14,116,144,.38),rgba(4,16,28,.95));display:block;margin:6px 0">
+      <ellipse cx="230" cy="78" rx="185" ry="52" fill="none" stroke="rgba(56,189,248,.22)" stroke-dasharray="4 4"/>
+      <ellipse cx="230" cy="78" rx="125" ry="34" fill="none" stroke="rgba(16,185,129,.28)"/>
+      <ellipse cx="230" cy="78" rx="64" ry="18" fill="none" stroke="rgba(245,158,11,.35)"/>
+      <line x1="230" y1="14" x2="230" y2="142" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
+      <line x1="35" y1="78" x2="425" y2="78" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
+      <circle cx="195" cy="68" r="6" fill="#10b981"/><text x="130" y="57" fill="#6ee7b7" font-size="9" font-weight="700" font-family="monospace">DAM 6A (+38,254)</text>
+      <circle cx="268" cy="88" r="6" fill="#f59e0b"/><text x="278" y="91" fill="#fcd34d" font-size="9" font-weight="700" font-family="monospace">DAM 5 (+24,606)</text>
+      <circle cx="230" cy="78" r="4" fill="#38bdf8"/><circle cx="230" cy="78" r="10" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="16" y="20" fill="#7dd3fc" font-size="9.5" font-weight="700" font-family="monospace">GOOGLE EARTH 3D &bull; TUJUH BUKIT (-8.6148&deg;, 114.0447&deg;)</text>
+      <text x="16" y="144" fill="#94a3b8" font-size="8.5" font-family="monospace">Kamera 369,8 m &bull; Jarak 8,48 km &bull; Tilt 45&deg; &bull; Terintegrasi Tab 03 &amp; 04</text>
+    </svg>`;
+  }
+  const presets = {
+    '01': {t:'RINGKASAN EKSEKUTIF HLP (04–10 DES 2026)', a:'635.791 m³ Zone C', b:'48.141 Ritase', c:'37,4% Underdrain', col:'#38bdf8'},
+    '02': {t:'KONDISI KONSTRUKSI DAM 6A & DAM 5', a:'DAM 6A: +38,254', b:'DAM 5: +24,606', c:'Cleanup 40,6%', col:'#10b981'},
+    '03': {t:'PAD C EXT. DAM 6A & CLEAN UP', a:'Zone C Backfill', b:'Elv +38,254 mdpl', c:'Overlay Geologi', col:'#0ea5e9'},
+    '04': {t:'PAD C EXT. DAM 5 & DEWATERING', a:'Lumpur 176.556 m³', b:'Elv +24,606 mdpl', c:'Pompa Dewatering', col:'#f59e0b'},
+    '05': {t:'BANK SOIL & QUARRY AREA', a:'Segregasi Topsoil', b:'Land Clearing', c:'Disposal Unsuitable', col:'#8b5cf6'},
+    '06': {t:'DATABASE MATERIAL MOVEMENT (ZONE C)', a:'DS: 287.510 m³', b:'NS: 348.281 m³', c:'Total: 635.791 m³', col:'#06b6d4'},
+    '07': {t:'MONITORING ELEVASI EMBANKMENTS', a:'Layer 1 s/d 80', b:'DAM 6 Stage 1', c:'Elv +39,58 mdpl', col:'#14b8a6'},
+    '08': {t:'EVALUASI CUACA & RADAR WINDY', a:'ECMWF Tujuh Bukit', b:'Risiko Hujan 76%', c:'Proteksi Drainase', col:'#38bdf8'}
+  };
+  const p = presets[id] || presets['01'];
+  return `<svg viewBox="0 0 460 110" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(8,30,48,.88),rgba(4,14,26,.95));display:block;margin:6px 0">
+    <rect x="0" y="0" width="460" height="24" fill="rgba(56,189,248,.12)"/>
+    <circle cx="14" cy="12" r="4" fill="${p.col}"/>
+    <text x="26" y="15.5" fill="#e0f2fe" font-size="9.5" font-weight="800" font-family="monospace">${p.t}</text>
+    <rect x="14" y="38" width="136" height="56" rx="8" fill="rgba(15,23,42,.68)" stroke="${p.col}" stroke-opacity=".45"/>
+    <text x="82" y="69" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="800" font-family="monospace">${p.a}</text>
+    <rect x="162" y="38" width="136" height="56" rx="8" fill="rgba(15,23,42,.68)" stroke="rgba(148,163,184,.35)"/>
+    <text x="230" y="69" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" font-family="monospace">${p.b}</text>
+    <rect x="310" y="38" width="136" height="56" rx="8" fill="rgba(15,23,42,.68)" stroke="rgba(16,185,129,.4)"/>
+    <text x="378" y="69" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800" font-family="monospace">${p.c}</text>
+  </svg>`;
+}
+
 function pushBotTopic(tp){
+  if(!tp) return;
   const log = CHAT.root?.querySelector('.chatLog'); if(!log) return;
+  const existing = log.querySelector('.chatCard[data-topic-id="'+tp.id+'"]');
+  if(existing) existing.remove();
   const d = document.createElement('div');
-  d.className = 'chatCard';
+  d.className = 'chatCard chatCardActive';
+  d.dataset.topicId = tp.id;
   d.innerHTML = `
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       <span class="pill c">${tp.tag}</span><b>${esc(tp.t)}</b>
     </div>
+    <div class="sec">VISUAL GAMBAR PENJELASAN</div>
+    ${topicVisualSvg(tp)}
     <div class="sec">PENJELASAN TEKNIS</div>
     ${tp.pen.map(p=>`<p>${esc(p)}</p>`).join('')}
     <div class="sec">METRIK &amp; VISUALISASI GRAFIK</div>
     ${svgBarsH(tp.chart.rows,{unit:tp.chart.unit})}
+    <div class="note" style="margin-top:8px;font-size:11.5px"><b>Risalah Teknis:</b> ${esc(tp.ris)}</div>
     <div class="sec" style="color:var(--amber)">SARAN TEKNIS</div>
     <ul class="cl">${tp.saran.map(s=>`<li style="font-size:11.5px">${esc(s)}</li>`).join('')}</ul>
-    <div class="note" style="margin-top:7px;font-size:11.5px"><b>Risalah Teknis:</b> ${esc(tp.ris)}</div>
-    <div class="note ok" style="margin-top:6px;font-size:11.5px"><b>Kesimpulan:</b> ${esc(tp.kes)}</div>
+    <div class="note ok" style="margin-top:7px;font-size:11.5px"><b>Kesimpulan:</b> ${esc(tp.kes)}</div>
     ${sourceLinks(tp.t)}
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
       <button class="tbtn prim" onclick="exportPackage('${tp.id}')" type="button" style="padding:5px 9px;font-size:10px">&#128196; Ekspor Word</button>
       <button class="tbtn" onclick="speakText(this)" type="button" style="padding:5px 9px;font-size:10px">&#128266; Baca Suara</button>
     </div>`;
   log.appendChild(d);
-  log.scrollTop = log.scrollHeight;
-  if(!$('#chatOv').classList.contains('on')){
+  // Highlight selected button in #chatTopics
+  document.querySelectorAll('#chatTopics button').forEach(b=>{
+    b.classList.toggle('tpActive', b.dataset.tpId === tp.id);
+  });
+  // Smoothly scroll .chatLog straight to the TOP of the newly selected topic card
+  requestAnimationFrame(()=>{
+    const targetTop = Math.max(0, d.offsetTop - 8);
+    log.scrollTo({top: targetTop, behavior: 'smooth'});
+    setTimeout(()=>{ d.classList.remove('chatCardActive'); }, 1400);
+  });
+  if(!$('#chatOv').classList.contains('on') && (!CHAT.root || !CHAT.root.closest('#tab-chat'))){
     CHAT.unread++; const c=$('#chatFabCnt'); if(c){c.textContent=CHAT.unread;c.classList.add('on');}
   }
 }
@@ -4494,7 +4620,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   // Topik cepat Chatbot
   $('#chatTopics').innerHTML = TOPICS.map(tp=>`
-    <button type="button" onclick="bindChat($('#tab-chat .chatWrap'));pushBotTopic(TOPICS.find(x=>x.id==='${tp.id}'))"
+    <button type="button" data-tp-id="${tp.id}" onclick="bindChat($('#tab-chat .chatWrap'));pushBotTopic(TOPICS.find(x=>x.id==='${tp.id}'))"
       style="width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;border-radius:10px;border:1px solid var(--line);background:rgba(10,34,51,.55);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center">
       <span class="mono" style="color:var(--cyan);font-size:10px">${tp.id}</span>
       <span style="flex:1;font-size:12px;font-weight:700">${esc(tp.t)}</span>
