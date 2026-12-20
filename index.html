@@ -2622,25 +2622,6 @@ nav.nav .nb,
 #guardOv.gAuthLocked #gAuthGate{pointer-events:auto !important}
 #gAuthGate input, #gAuthGate button{pointer-events:auto !important}
 </style>
-
-<style id="mp_guard_harmony_css">
-/* Proteksi UX Play Music agar klik lagu tidak memicu seleksi teks / drag gambar */
-#musicOv, #mpMini, #mpDock, #mpGuideOv {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
-#musicOv input, #musicOv textarea, #musicOv .mpLyBody {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  user-select: text;
-}
-#musicOv .mpItem, #musicOv .mpItem *, #musicOv .th, #mpPosterImg {
-  -webkit-user-drag: none;
-  user-drag: none;
-}
-</style>
 </head>
 <body>
 
@@ -9070,15 +9051,12 @@ function renderList(){
       var row=document.createElement('div');
       row.className='mpItem'+(i===MP.idx?' on':'');
       var thumb = (t.type==='yt' && t.vid)
-        ? '<img class="th" loading="lazy" draggable="false" alt="" src="https://i.ytimg.com/vi/'+t.vid+'/default.jpg">'
+        ? '<img class="th" loading="lazy" alt="" src="https://i.ytimg.com/vi/'+t.vid+'/default.jpg">'
         : '<span class="th local">&#9835;</span>';
       row.innerHTML='<span class="n">'+(i+1)+'</span>'+ thumb +
         '<span class="t">'+String(t.title||'').replace(/[<>]/g,'')+'</span>'+
         '<span class="b '+(t.type==='yt'?'yt':'')+'">'+(t.type==='yt'?'YT':'LOKAL')+'</span>'+
         '<button class="x" type="button" aria-label="Hapus">&#10005;</button>';
-      row.addEventListener('mousedown',function(ev){
-        if(ev.button===0) ev.preventDefault();
-      });
       row.addEventListener('click',function(ev){
         if(ev.target && ev.target.classList.contains('x')) return;
         playIndex(i);
@@ -10956,27 +10934,19 @@ function updateRainTarp(val){
     return true;
   }
 
-  function asEl(t){
-    if (!t) return null;
-    return t.nodeType === 3 ? t.parentElement : t;
-  }
   function isTyping(t){
-    t = asEl(t) || document.activeElement;
+    t = t || document.activeElement;
     if (!t || !t.tagName) return false;
     var tag = t.tagName.toLowerCase();
     return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable === true;
   }
   function inChat(t){
-    t = asEl(t);
     return !!(t && t.closest && t.closest('#chatWrap, #chatOv, #tab-chat'));
   }
   function inMusic(t){
-    if (document.body.classList.contains('mpOpen')) return true;
-    t = asEl(t);
-    return !!(t && t.closest && t.closest('#musicOv, #mpDock, #mpMini, #mpGuideOv, #musicFab, .mpItem, .mpList, .mpPanel, .mpStage'));
+    return !!(t && t.closest && t.closest('#musicOv, #mpDock, #mpMini, #mpGuideOv, #musicFab'));
   }
   function inInteractiveUi(t){
-    t = asEl(t);
     return inMusic(t) || inChat(t) || !!(t && t.closest && t.closest('#miOv, #tab-sl input, #tab-sl button, .mpRow, .mpPl, .mpItem, .mpList, button, input, select, textarea, [role="slider"]'));
   }
 
@@ -11061,7 +11031,6 @@ function updateRainTarp(val){
   /* radar DevTools */
   setInterval(function(){
     if (!SEC.cfg.devtools) return;
-    if (document.body.classList.contains('mpOpen') || document.fullscreenElement) return;
     if (!window.outerWidth || !window.outerHeight) return;
     if (window.innerWidth < 780) return;
     var dw = Math.abs(window.outerWidth - window.innerWidth);
@@ -12088,6 +12057,732 @@ function updateRainTarp(val){
       if(typeof toast === 'function') toast('Cyber Guard HUD dikunci kembali.');
     });
   }
+})();
+</script>
+
+<!-- ==================== HLP v4.0 DATA EDITOR, AUTO-SYNC, EXPORT/IMPORT & AUDIT ==================== -->
+<style id="hlp_v4_sync_css">
+#btnDataSync{border-color:rgba(16,185,129,.6)!important;background:linear-gradient(135deg,rgba(16,185,129,.26),rgba(56,189,248,.18))!important;color:#d1fae5!important}
+html.light #btnDataSync{color:#065f46!important}
+#dsOv{position:fixed;inset:0;z-index:9500;display:none;place-items:center;padding:14px;background:rgba(2,8,16,.84);backdrop-filter:blur(10px)}
+#dsOv.on{display:grid}
+.dsCard{width:min(1080px,100%);max-height:92vh;display:flex;flex-direction:column;border-radius:18px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.68)}
+.dsHead{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(16,185,129,.16),rgba(56,189,248,.12));flex-wrap:wrap}
+.dsHead h3{margin:0;font-size:15.5px;font-weight:900}
+.dsHead small{display:block;font-family:var(--mono);font-size:9.8px;color:var(--mut)}
+.dsTabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+.dsTab{padding:6px 12px;border-radius:9px;border:1px solid var(--line2);background:rgba(10,34,51,.5);color:var(--mut);font-size:11.2px;font-weight:700;cursor:pointer}
+html.light .dsTab{background:#eef6fc;color:#334155}
+.dsTab.on{background:linear-gradient(120deg,#0e7f63,#0284c7);color:#fff;border-color:transparent}
+.dsBody{padding:14px 16px;overflow-y:auto;flex:1 1 auto;display:flex;flex-direction:column;gap:12px}
+.dsPane{display:none}.dsPane.on{display:block}
+.dsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
+.dsField{display:flex;flex-direction:column;gap:3px}
+.dsField label{font-family:var(--mono);font-size:9.5px;color:var(--cyan);font-weight:700;letter-spacing:.04em}
+.dsField input,.dsField textarea,.dsField select,.dsTbl input,.dsTbl select{
+  width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line2);background:rgba(4,16,28,.75);color:var(--ink);font-size:12px;font-family:inherit;outline:none
+}
+html.light .dsField input,html.light .dsField textarea,html.light .dsTbl input,html.light .dsTbl select{background:#fff;color:#0b1f33;border-color:rgba(14,116,144,.35)}
+.dsTblWrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.dsTbl{width:100%;border-collapse:collapse;font-size:11.2px;min-width:680px}
+.dsTbl th{background:rgba(56,189,248,.14);padding:6px;text-align:left;font-family:var(--mono);font-size:9.2px;color:var(--ink)}
+.dsTbl td{padding:4px 5px;border-top:1px solid var(--line)}
+.dsBox{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(8,26,40,.55)}
+html.light .dsBox{background:#f4f9fd}
+.dsAuditOk{color:#34d399;font-weight:700}.dsAuditWarn{color:#fbbf24;font-weight:700}.dsAuditErr{color:#fb7185;font-weight:700}
+.dsRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dsFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);flex-wrap:wrap}
+</style>
+
+<div id="dsOv" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)HLP_SYNC.close()">
+  <div class="dsCard">
+    <div class="dsHead">
+      <div style="flex:1;min-width:200px">
+        <h3>Data Sync Engine v4.0 — Editor Input, Sinkronisasi Grafik/Tabel &amp; Ekspor/Impor</h3>
+        <small>Ubah angka &amp; baris tabel → seluruh KPI, Grafik SVG, Tabel, Simulator, Diagram, Word (.doc) &amp; Chatbot AI ikut berubah otomatis.</small>
+      </div>
+      <div class="dsRow">
+        <button class="tbtn" type="button" onclick="HLP_SYNC.loadPreset('des17')">Muat PDF 11–17 Des</button>
+        <button class="tbtn" type="button" onclick="HLP_SYNC.loadPreset('des10')">Arsip 04–10 Des</button>
+        <button class="tbtn" type="button" onclick="HLP_SYNC.close()">&#10005; Tutup</button>
+      </div>
+    </div>
+
+    <div class="dsTabs">
+      <button class="dsTab on" type="button" data-ds="prog" onclick="HLP_SYNC.tab('prog')">1. Periode &amp; Progres Fisik</button>
+      <button class="dsTab" type="button" data-ds="mat" onclick="HLP_SYNC.tab('mat')">2. Tabel Material Movement (DS/NS)</button>
+      <button class="dsTab" type="button" data-ds="elv" onclick="HLP_SYNC.tab('elv')">3. Tabel Elevasi Embankments</button>
+      <button class="dsTab" type="button" data-ds="nar" onclick="HLP_SYNC.tab('nar')">4. Risalah, Saran &amp; Kesimpulan</button>
+      <button class="dsTab" type="button" data-ds="io" onclick="HLP_SYNC.tab('io')">5. Ekspor / Impor Data (JSON &amp; CSV)</button>
+      <button class="dsTab" type="button" data-ds="audit" onclick="HLP_SYNC.tab('audit')">6. Analisis &amp; Audit Otomatis</button>
+    </div>
+
+    <div class="dsBody">
+      <div class="dsPane on" id="dsPane-prog">
+        <div class="dsBox">
+          <div class="dsGrid" id="dsProgFields"></div>
+        </div>
+      </div>
+
+      <div class="dsPane" id="dsPane-mat">
+        <div class="dsRow" style="margin-bottom:8px;justify-content:space-between">
+          <b>Day Shift (DS) — Material Movement Zone C</b>
+          <button class="tbtn" type="button" onclick="HLP_SYNC.addMatRow('DS')">+ Tambah Baris DS</button>
+        </div>
+        <div class="dsTblWrap"><table class="dsTbl" id="dsTblDS"></table></div>
+        <div class="dsRow" style="margin:12px 0 8px;justify-content:space-between">
+          <b>Night Shift (NS) — Material Movement Zone C</b>
+          <button class="tbtn" type="button" onclick="HLP_SYNC.addMatRow('NS')">+ Tambah Baris NS</button>
+        </div>
+        <div class="dsTblWrap"><table class="dsTbl" id="dsTblNS"></table></div>
+      </div>
+
+      <div class="dsPane" id="dsPane-elv">
+        <div class="dsRow" style="margin-bottom:8px;justify-content:space-between">
+          <b>Monitoring Elevasi Embankments (mdpl)</b>
+          <button class="tbtn" type="button" onclick="HLP_SYNC.addElvRow()">+ Tambah Baris Elevasi</button>
+        </div>
+        <div class="dsTblWrap"><table class="dsTbl" id="dsTblElv"></table></div>
+      </div>
+
+      <div class="dsPane" id="dsPane-nar">
+        <div class="dsBox">
+          <div class="dsField" style="margin-bottom:10px">
+            <label>RISALAH TEKNIS EKSEKUTIF (opsional — kosongkan untuk auto-generate)</label>
+            <textarea id="dsNarRis" rows="3"></textarea>
+          </div>
+          <div class="dsField" style="margin-bottom:10px">
+            <label>SARAN TEKNIS PRIORITAS (1 baris = 1 poin — kosongkan untuk auto-generate)</label>
+            <textarea id="dsNarSaran" rows="4"></textarea>
+          </div>
+          <div class="dsField">
+            <label>KESIMPULAN UTAMA (kosongkan untuk auto-generate)</label>
+            <textarea id="dsNarKes" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="dsPane" id="dsPane-io">
+        <div class="dsBox" style="margin-bottom:10px">
+          <b style="display:block;margin-bottom:6px">Ekspor Dataset Aktif</b>
+          <div class="dsRow">
+            <button class="tbtn prim" type="button" onclick="HLP_SYNC.exportJSON()">&#11015; Ekspor JSON Lengkap</button>
+            <button class="tbtn" type="button" onclick="HLP_SYNC.exportCSV('mat')">&#11015; Ekspor CSV Material Movement</button>
+            <button class="tbtn" type="button" onclick="HLP_SYNC.exportCSV('elv')">&#11015; Ekspor CSV Elevasi</button>
+            <button class="tbtn" type="button" onclick="HLP_SYNC.exportCSV('summary')">&#11015; Ekspor CSV Ringkasan Progres</button>
+            <button class="tbtn" type="button" onclick="HLP_SYNC.exportAnalysisWord()">&#128196; Ekspor Word Hasil Audit</button>
+          </div>
+          <div class="mut" style="font-size:10.5px;margin-top:6px">Semua CSV memakai UTF-8 BOM dan pemisah titik-koma (;) agar kolom langsung rapi di Microsoft Excel Indonesia.</div>
+        </div>
+        <div class="dsBox">
+          <b style="display:block;margin-bottom:6px">Impor Dataset (JSON atau CSV)</b>
+          <div class="dsRow" style="margin-bottom:8px">
+            <input type="file" id="dsImportFile" accept=".json,.csv,.tsv,.txt" style="max-width:340px" onchange="HLP_SYNC.importFile(this)">
+            <button class="tbtn" type="button" onclick="HLP_SYNC.importTextarea()">Terapkan dari Kotak Teks</button>
+          </div>
+          <textarea id="dsIoText" rows="8" style="width:100%;font-family:var(--mono);font-size:11px;padding:8px;border-radius:8px;border:1px solid var(--line2);background:rgba(4,16,28,.75);color:var(--ink)" placeholder="Tempel JSON dataset HLP_SYNC atau isi CSV (Material/Elevasi/Ringkasan) di sini..."></textarea>
+        </div>
+      </div>
+
+      <div class="dsPane" id="dsPane-audit">
+        <div class="dsBox" id="dsAuditOut"></div>
+      </div>
+    </div>
+
+    <div class="dsFoot">
+      <span id="dsStatusTxt">Siap menyinkronkan data ke seluruh tab, grafik, tabel, Word &amp; Chatbot.</span>
+      <div class="dsRow">
+        <button class="tbtn" type="button" onclick="HLP_SYNC.resetStorage()" style="border-color:rgba(251,113,133,.5);color:#fda4af">Reset Lokal</button>
+        <button class="tbtn prim" type="button" onclick="HLP_SYNC.applyFromForm()">&#9889; Terapkan &amp; Sinkronkan Semua Tab</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="hlp_data_sync_engine_v4">
+(function(){
+  'use strict';
+  const STORAGE_KEY = 'hlp_v4_dataset_state';
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+  const fN = (n, d=0) => Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const eH = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = v => {
+    if(typeof v==='number') return isFinite(v)?v:0;
+    let t = String(v||'').trim().replace(/\s+/g,'');
+    if(!t) return 0;
+    if(/\d+\.\d{3}/.test(t) && !/,/.test(t)) t = t.replace(/\./g,'');
+    else if(/,\d+$/.test(t) && /\./.test(t)) t = t.replace(/\./g,'').replace(',','.');
+    else if(/,/.test(t) && !/\./.test(t)) t = t.replace(',','.');
+    const x = parseFloat(t);
+    return isFinite(x)?x:0;
+  };
+
+  const PRESETS = {
+    des17: {
+      meta: { periode:'11–17 Desember 2026', reportDate:'17 Des 2026', matRange:'01 Sep – 17 Des 2026', source:'Daily Review 11–17 Desember 2026.pdf', owner:'PT Bumi Suksesindo (Merdeka Copper Gold)', contractor:'PT Cipta Harmoni Selaras (CHS)' },
+      prog: {
+        loadingDone:1353632, loadingTarget:2243769, loadingWeek:122082,
+        udDone:3609, udTarget:7075, udWeek:27,
+        backfillDone:685481, backfillTarget:1308799, backfillWeek:95547,
+        cleanupDone:211785, cleanupTarget:435257, cleanupWeek:4012,
+        dewaterWeek:6004, dewaterRem:77659, waterFrom:31.45, waterTo:31.08, rainfall:110.5,
+        dam6aElv:43.552, dam6aElv2:40.595, dam5Elv:33.103,
+        reportedMonthlyAvg:37.585, reportedGrandTotal:653228
+      },
+      matDs: [
+        {date:'01-30 Sep 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:3745,mult:2.455,vol:49434,mat:'ZONE C'},
+        {date:'01-31 Okt 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:13510,mult:10.586,vol:178332,mat:'ZONE C'},
+        {date:'01-30 Nov 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:2688,mult:5.626,vol:35852,mat:'ZONE C'},
+        {date:'01-17 Des 2026',shift:'DS',load:'EXT PAD C STAGE 1',dump:'DAM 5&6',ritase:2673,mult:2.904,vol:35284,mat:'ZONE C'}
+      ],
+      matNs: [
+        {date:'01-30 Sep 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:4371,mult:2.178,vol:57697,mat:'ZONE C'},
+        {date:'01-31 Okt 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:13944,mult:10.864,vol:184061,mat:'ZONE C'},
+        {date:'01-30 Nov 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:6386,mult:4.740,vol:84452,mat:'ZONE C'},
+        {date:'01-17 Des 2026',shift:'NS',load:'EXT PAD C STAGE 1',dump:'DAM 5&6',ritase:2130,mult:1.465,vol:28116,mat:'ZONE C'}
+      ],
+      elvData: [
+        {date:'01-30 Sep 2026',layer:'01 - 18',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:27.524},
+        {date:'01-31 Okt 2026',layer:'19 - 47',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:34.668},
+        {date:'01-30 Nov 2026',layer:'48 - 73',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:37.470},
+        {date:'01-17 Des 2026',layer:'74 - 86',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:42.070},
+        {date:'01-17 Des 2026',layer:'74 - 86',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 5',elv:33.100}
+      ],
+      nar: { ris:'', saran:'', kes:'' }
+    },
+    des10: {
+      meta: { periode:'04–10 Desember 2026', reportDate:'10 Des 2026', matRange:'01 Sep – 10 Des 2026', source:'Arsip Bawaan HTML v3.0', owner:'PT Bumi Suksesindo (Merdeka Copper Gold)', contractor:'PT Cipta Harmoni Selaras (CHS)' },
+      prog: {
+        loadingDone:0, loadingTarget:2243769, loadingWeek:0,
+        udDone:2649, udTarget:7075, udWeek:0,
+        backfillDone:0, backfillTarget:1308799, backfillWeek:0,
+        cleanupDone:176556, cleanupTarget:435257, cleanupWeek:18824,
+        dewaterWeek:0, dewaterRem:0, waterFrom:0, waterTo:0, rainfall:0,
+        dam6aElv:38.254, dam6aElv2:38.254, dam5Elv:24.606,
+        reportedMonthlyAvg:34.810, reportedGrandTotal:635791
+      },
+      matDs: [
+        {date:'01-30 Sep 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:3745,mult:2.455,vol:49434,mat:'ZONE C'},
+        {date:'01-31 Okt 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:13510,mult:10.586,vol:178332,mat:'ZONE C'},
+        {date:'01-30 Nov 2026',shift:'DS',load:'DAM 6',dump:'DAM 6',ritase:2688,mult:5.626,vol:35852,mat:'ZONE C'},
+        {date:'01-10 Des 2026',shift:'DS',load:'EXT PAD C STAGE 1',dump:'DAM 5',ritase:1825,mult:1.439,vol:23892,mat:'ZONE C'}
+      ],
+      matNs: [
+        {date:'01-30 Sep 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:4371,mult:2.178,vol:57697,mat:'ZONE C'},
+        {date:'01-31 Okt 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:13944,mult:10.864,vol:184061,mat:'ZONE C'},
+        {date:'01-30 Nov 2026',shift:'NS',load:'DAM 6',dump:'DAM 6',ritase:6386,mult:4.740,vol:84452,mat:'ZONE C'},
+        {date:'01-10 Des 2026',shift:'NS',load:'EXT PAD C STAGE 1',dump:'DAM 5',ritase:1672,mult:1.096,vol:22070,mat:'ZONE C'}
+      ],
+      elvData: [
+        {date:'01-30 Sep 2026',layer:'01 - 18',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:27.524},
+        {date:'01-31 Okt 2026',layer:'19 - 47',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:34.668},
+        {date:'01-30 Nov 2026',layer:'48 - 73',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:37.470},
+        {date:'01-10 Des 2026',layer:'74 - 80',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:39.580}
+      ],
+      nar: { ris:'', saran:'', kes:'' }
+    }
+  };
+
+  let state = clone(PRESETS.des17);
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved){ const p = JSON.parse(saved); if(p && p.prog && p.matDs && p.matNs && p.elvData) state = p; }
+  }catch(e){}
+
+  function computeMetrics(st){
+    const p = st.prog;
+    const sum = (arr,k) => arr.reduce((a,r)=>a+Number(r[k]||0),0);
+    const dsRit = sum(st.matDs,'ritase'), dsMult = sum(st.matDs,'mult'), dsVol = sum(st.matDs,'vol');
+    const nsRit = sum(st.matNs,'ritase'), nsMult = sum(st.matNs,'mult'), nsVol = sum(st.matNs,'vol');
+    const totRit = dsRit + nsRit, totMult = dsMult + nsMult, totVol = dsVol + nsVol;
+    const m3PerRit = totRit ? totVol / totRit : 13.21;
+    const dsPct = totVol ? (dsVol/totVol)*100 : 0;
+    const nsPct = totVol ? (nsVol/totVol)*100 : 0;
+
+    const loadPct = p.loadingTarget ? (p.loadingDone/p.loadingTarget)*100 : 0;
+    const udPct = p.udTarget ? (p.udDone/p.udTarget)*100 : 0;
+    const udRem = Math.max(0, p.udTarget - p.udDone);
+    const bfPct = p.backfillTarget ? (p.backfillDone/p.backfillTarget)*100 : 0;
+    const clPct = p.cleanupTarget ? (p.cleanupDone/p.cleanupTarget)*100 : 0;
+    const clRem = Math.max(0, p.cleanupTarget - p.cleanupDone);
+    const clWeeks = p.cleanupWeek > 0 ? clRem / p.cleanupWeek : 0;
+    const waterDrop = +(p.waterFrom - p.waterTo).toFixed(2);
+    const deltaH = +(p.dam6aElv - p.dam5Elv).toFixed(3);
+
+    const dam6Rows = st.elvData.filter(r => /dam\s*6/i.test(r.loc));
+    const elvWithDelta = st.elvData.map((r,i)=>{
+      const prev = st.elvData.slice(0,i).reverse().find(x => (/dam\s*6/i.test(r.loc) ? /dam\s*6/i.test(x.loc) : /dam\s*5/i.test(x.loc)));
+      return Object.assign({}, r, { delta: prev ? +(r.elv - prev.elv).toFixed(3) : 0 });
+    });
+    const avgAllElv = st.elvData.length ? sum(st.elvData,'elv')/st.elvData.length : 0;
+    const avgDam6Elv = dam6Rows.length ? sum(dam6Rows,'elv')/dam6Rows.length : 0;
+    const lastDam6 = dam6Rows.length ? dam6Rows[dam6Rows.length-1] : st.elvData[st.elvData.length-1] || {elv:0,layer:'-'};
+    const firstElv = dam6Rows.length ? dam6Rows[0] : st.elvData[0] || {elv:0};
+    const totalElvGain = +(lastDam6.elv - firstElv.elv).toFixed(3);
+
+    const monthMap = {};
+    st.matDs.concat(st.matNs).forEach(r=>{
+      const key = r.date + ' (' + r.dump + ')';
+      monthMap[key] = (monthMap[key]||0) + Number(r.vol||0);
+    });
+    const monthRows = Object.keys(monthMap).map((k,i)=>({l:k,v:monthMap[k],c:['#0891b2','#0f766e','#6d28d9','#d97706','#10b981','#38bdf8'][i%6]}));
+
+    const audits = [];
+    if(p.backfillDone > 0 && p.backfillTarget > 0){
+      audits.push({lvl: Math.abs(bfPct-39.5)>1 ? 'warn':'ok', msg:`Backfilling & Compaction terhitung ${fN(bfPct,2)}% (${fN(p.backfillDone)} / ${fN(p.backfillTarget)} m³). Pastikan kesesuaian dengan angka slide jika tertulis 39,50% atau +39,5k m³.`});
+    }
+    if(p.cleanupDone > 0 && p.cleanupTarget > 0){
+      audits.push({lvl: Math.abs(clPct-47.73)>0.5 && st.meta.periode.includes('11–17') ? 'warn':'ok', msg:`Cleanup DAM 5 terhitung ${fN(clPct,2)}% (${fN(p.cleanupDone)} / ${fN(p.cleanupTarget)} m³). Sisa ${fN(clRem)} m³ (${p.cleanupWeek>0 ? fN(clWeeks,1)+' minggu pada laju '+fN(p.cleanupWeek)+' m³/mgg' : 'laju belum diisi'}).`});
+    }
+    if(p.reportedGrandTotal && Math.abs(p.reportedGrandTotal - totVol) > 0){
+      audits.push({lvl: Math.abs(p.reportedGrandTotal - totVol) <= 5 ? 'ok' : 'warn', msg:`Jumlah baris Material Movement = ${fN(totVol)} m³ vs total tertulis ${fN(p.reportedGrandTotal)} m³ (selisih pembulatan ${fN(totVol - p.reportedGrandTotal)} m³).`});
+    }
+    if(p.reportedMonthlyAvg && Math.abs(p.reportedMonthlyAvg - avgAllElv) > 0.1){
+      audits.push({lvl:'warn', msg:`Rata-rata seluruh baris elevasi = ${fN(avgAllElv,3)} mdpl (khusus DAM 6: ${fN(avgDam6Elv,3)} mdpl) vs tertulis ${fN(p.reportedMonthlyAvg,3)} mdpl.`});
+    }
+    if(p.rainfall >= 50){
+      audits.push({lvl:'err', msg:`Akumulasi hujan mingguan tinggi (${fN(p.rainfall,1)} mm): tingkatkan kesiapan pompa dewatering DAM 5B (sisa ${fN(p.dewaterRem)} m³) dan protokol scraping after rain di DAM 6A.`});
+    } else {
+      audits.push({lvl:'ok', msg:`Akumulasi hujan terkendali (${fN(p.rainfall,1)} mm). Lanjutkan pemeliharaan saluran catchment breaker.`});
+    }
+
+    return { dsRit, dsMult, dsVol, nsRit, nsMult, nsVol, totRit, totMult, totVol, m3PerRit, dsPct, nsPct,
+      loadPct, udPct, udRem, bfPct, clPct, clRem, clWeeks, waterDrop, deltaH,
+      elvWithDelta, avgAllElv, avgDam6Elv, lastDam6, totalElvGain, monthRows, audits };
+  }
+
+  function applyState(st, save=true){
+    state = st;
+    if(save){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+    const m = computeMetrics(state), p = state.prog;
+
+    // 1. Mutasi in-place const arrays global aplikasi asli
+    if(typeof MAT_DS !== 'undefined' && Array.isArray(MAT_DS)){ MAT_DS.length = 0; state.matDs.forEach(r=>MAT_DS.push(clone(r))); }
+    if(typeof MAT_NS !== 'undefined' && Array.isArray(MAT_NS)){ MAT_NS.length = 0; state.matNs.forEach(r=>MAT_NS.push(clone(r))); }
+    if(typeof ELV_DATA !== 'undefined' && Array.isArray(ELV_DATA)){ ELV_DATA.length = 0; m.elvWithDelta.forEach(r=>ELV_DATA.push(clone(r))); }
+
+    const autoRis = `Progres aktif pada periode ${state.meta.periode}: total Zone C mencapai ${fN(m.totVol)} m³ (${fN(m.totRit)} ritase; rata-rata ${fN(m.m3PerRit,2)} m³/rit). Underdrainage mencapai ${fN(m.udPct,2)}% (sisa ${fN(m.udRem)} m), Cleanup DAM 5 mencapai ${fN(m.clPct,2)}% (sisa ${fN(m.clRem)} m³), dengan akumulasi hujan ${fN(p.rainfall,1)} mm dan beda elevasi DAM 6A–DAM 5 sebesar ${fN(m.deltaH,2)} m.`;
+    const autoSaran = [
+      `Percepat sisa ${fN(m.udRem)} m instalasi underdrainage sebelum elevasi timbunan meningkat di atas +${fN(m.lastDam6.elv,2)} mdpl.`,
+      `Pertahankan pemompaan DAM 5B dewatering (sisa ${fN(p.dewaterRem)} m³) dan tambah ritase pengangkutan sisa ${fN(m.clRem)} m³ lumpur DAM 5.`,
+      `Laksanakan scraping after rain (5–10 cm) serta uji kepadatan ulang sebelum penghamparan Zone C pasca-hujan (${fN(p.rainfall,1)} mm).`,
+      `Rekonsiliasikan angka volume truck-count (${fN(m.totVol)} m³) dengan survei topografi serta verifikasi konsistensi persentase laporan mingguan.`
+    ];
+    const autoKes = `Per ${state.meta.reportDate}, pergerakan Zone C mencapai ${fN(m.totVol)} m³ (${fN(m.totRit)} ritase) dan elevasi DAM 6 Layer ${m.lastDam6.layer} menyentuh ${fN(m.lastDam6.elv,3)} mdpl. Prioritas utama berikutnya adalah pengendalian sisa ${fN(m.clRem)} m³ lumpur DAM 5, penyelesaian ${fN(m.udRem)} m underdrainage, dan mitigasi curah hujan.`;
+
+    const useRis = (state.nar && state.nar.ris.trim()) || autoRis;
+    const useSaran = (state.nar && state.nar.saran.trim()) ? state.nar.saran.split(/\r?\n/).map(x=>x.trim()).filter(Boolean) : autoSaran;
+    const useKes = (state.nar && state.nar.kes.trim()) || autoKes;
+
+    // 2. Sinkronisasi TOPICS (KPI, Grafik, Tabel Metrik, Chatbot AI, Word Export)
+    if(typeof TOPICS !== 'undefined' && Array.isArray(TOPICS)){
+      const t0 = TOPICS[0];
+      if(t0){
+        t0.t = `Ringkasan Eksekutif HLP Project Summaries (${state.meta.periode})`;
+        t0.kpis = [
+          {l:'Total Zone C Movement',v:fN(m.totVol),u:'m³',d:`${fN(m.totRit)} ritase (${state.meta.matRange})`,c:'#10b981'},
+          {l:'Progres Underdrainage',v:fN(m.udPct,1),u:'%',d:`${fN(p.udDone)} m dari ${fN(p.udTarget)} m`,c:'#38bdf8'},
+          {l:'Cleanup Lumpur DAM 5',v:fN(m.clPct,1),u:'%',d:`${fN(p.cleanupDone)} dari ${fN(p.cleanupTarget)} m³`,c:'#f59e0b'},
+          {l:'Elevasi Terkini DAM 6',v:fN(m.lastDam6.elv,2),u:'mdpl',d:`Layer ${m.lastDam6.layer} (${state.meta.reportDate})`,c:'#a78bfa'}
+        ];
+        t0.pen = [
+          `Laporan Daily Review periode ${state.meta.periode} merangkum progres Earthwork Package Heap Leach Pad C Extension Stage 1, Tujuh Bukit (${state.meta.contractor} untuk ${state.meta.owner}).`,
+          `Material Loading DAM 6A mencapai ${fN(p.loadingDone)} / ${fN(p.loadingTarget)} m³ (${fN(m.loadPct,2)}%), Underdrainage ${fN(p.udDone)} / ${fN(p.udTarget)} m (${fN(m.udPct,2)}%), Backfilling & Compaction ${fN(p.backfillDone)} / ${fN(p.backfillTarget)} m³ (${fN(m.bfPct,2)}%), dan Cleanup DAM 5 ${fN(p.cleanupDone)} / ${fN(p.cleanupTarget)} m³ (${fN(m.clPct,2)}%).`,
+          `Akumulasi Zone C mencapai ${fN(m.totVol)} m³ (${fN(m.totRit)} ritase) dengan elevasi kerja foto udara DAM 6A +${fN(p.dam6aElv,3)} mdpl dan DAM 5 +${fN(p.dam5Elv,3)} mdpl.`
+        ];
+        t0.met = [
+          {l:'Periode laporan',v:state.meta.periode},
+          {l:'Total volume Zone C',v:`${fN(m.totVol)} m³ (${fN(m.totRit)} ritase)`},
+          {l:'Volume Day Shift (DS) / Night Shift (NS)',v:`${fN(m.dsVol)} m³ / ${fN(m.nsVol)} m³`},
+          {l:'Material Loading DAM 6A',v:`${fN(p.loadingDone)} / ${fN(p.loadingTarget)} m³ (${fN(m.loadPct,2)}%)`},
+          {l:'Underdrainage terpasang',v:`${fN(p.udDone)} / ${fN(p.udTarget)} m (${fN(m.udPct,2)}%)`},
+          {l:'Backfilling & Compaction',v:`${fN(p.backfillDone)} / ${fN(p.backfillTarget)} m³ (${fN(m.bfPct,2)}%)`},
+          {l:'Cleanup lumpur & unsuitable DAM 5',v:`${fN(p.cleanupDone)} / ${fN(p.cleanupTarget)} m³ (${fN(m.clPct,2)}%)`},
+          {l:'DAM 5B Dewatering (level / sisa)',v:`${fN(p.waterFrom,2)} → ${fN(p.waterTo,2)} m (${fN(p.dewaterRem)} m³)`},
+          {l:'Curah hujan mingguan',v:`${fN(p.rainfall,1)} mm`},
+          {l:'Elevasi kerja DAM 6A / DAM 5',v:`+${fN(p.dam6aElv,3)} mdpl / +${fN(p.dam5Elv,3)} mdpl`}
+        ];
+        t0.ris = useRis; t0.saran = useSaran; t0.kes = useKes;
+        t0.chart = {type:'bars',title:`Capaian Konstruksi Utama per ${state.meta.reportDate} (%)`,unit:'%',rows:[
+          {l:`Material Loading (${fN(p.loadingDone)} m³)`,v:+m.loadPct.toFixed(2),c:'#10b981'},
+          {l:`Underdrainage (${fN(p.udDone)}/${fN(p.udTarget)} m)`,v:+m.udPct.toFixed(2),c:'#0891b2'},
+          {l:`Backfilling (${fN(p.backfillDone)} m³)`,v:+m.bfPct.toFixed(2),c:'#38bdf8'},
+          {l:`Cleanup DAM 5 (${fN(p.cleanupDone)} m³)`,v:+m.clPct.toFixed(2),c:'#d97706'},
+          {l:`Rasio Zone C DS (${fN(m.dsVol)} m³)`,v:+m.dsPct.toFixed(2),c:'#0f766e'},
+          {l:`Rasio Zone C NS (${fN(m.nsVol)} m³)`,v:+m.nsPct.toFixed(2),c:'#6d28d9'}
+        ]};
+      }
+      if(TOPICS[1]){
+        TOPICS[1].kpis = [
+          {l:'Underdrainage Selesai',v:fN(p.udDone),u:'m',d:`Dari ${fN(p.udTarget)} m (${fN(m.udPct,1)}%)`,c:'#38bdf8'},
+          {l:'Sisa Underdrainage',v:fN(m.udRem),u:'m',d:`Sisa ${fN(100-m.udPct,1)}%`,c:'#f59e0b'},
+          {l:'Backfill & Compact',v:fN(m.bfPct,1),u:'%',d:`${fN(p.backfillDone)} m³`,c:'#10b981'},
+          {l:'Dewatering DAM 5B',v:fN(p.dewaterWeek),u:'m³',d:`Turun ${fN(m.waterDrop,2)} m minggu ini`,c:'#fb7185'}
+        ];
+        TOPICS[1].chart = {type:'bars',title:'Komposisi Panjang Jaringan Underdrainage (m)',unit:'m',rows:[
+          {l:`Terpasang (${fN(p.udDone)} m)`,v:p.udDone,c:'#0f766e'},
+          {l:`Sisa Rencana (${fN(m.udRem)} m)`,v:m.udRem,c:'#d97706'},
+          {l:`Total Rencana (${fN(p.udTarget)} m)`,v:p.udTarget,c:'#0891b2'}
+        ]};
+        TOPICS[1].ris = useRis; TOPICS[1].saran = useSaran; TOPICS[1].kes = useKes;
+      }
+      if(TOPICS[2]){
+        TOPICS[2].t = `Pad C Extension DAM 6A & Dam 6A Clean Up (Elv +${fN(p.dam6aElv,3)} mdpl)`;
+        TOPICS[2].kpis = [
+          {l:'Elevasi Puncak DAM 6A',v:'+'+fN(p.dam6aElv,3),u:'mdpl',d:`Area kedua +${fN(p.dam6aElv2,3)} mdpl`,c:'#10b981'},
+          {l:'Material Loading',v:fN(m.loadPct,1),u:'%',d:`+${fN(p.loadingWeek)} m³/mgg`,c:'#38bdf8'},
+          {l:'Underdrainage',v:fN(m.udPct,1),u:'%',d:`+${fN(p.udWeek)} m/mgg`,c:'#a78bfa'},
+          {l:'Backfill & Compact',v:fN(m.bfPct,1),u:'%',d:`+${fN(p.backfillWeek)} m³/mgg`,c:'#f59e0b'}
+        ];
+      }
+      if(TOPICS[3]){
+        TOPICS[3].t = `Pad C Extension DAM 5 & Dam 5 Clean Up (Elv +${fN(p.dam5Elv,3)} mdpl)`;
+        TOPICS[3].kpis = [
+          {l:'Kumulatif Cleanup',v:fN(p.cleanupDone),u:'m³',d:`${fN(m.clPct,2)}% dari ${fN(p.cleanupTarget)} m³`,c:'#f59e0b'},
+          {l:'Capaian Mingguan',v:fN(p.cleanupWeek),u:'m³',d:`Sisa ${fN(m.clRem)} m³`,c:'#38bdf8'},
+          {l:'Elevasi DAM 5',v:'+'+fN(p.dam5Elv,3),u:'mdpl',d:`Level air ${fN(p.waterTo,2)} m`,c:'#10b981'},
+          {l:'Dewatering DAM 5B',v:fN(p.dewaterWeek),u:'m³',d:`Sisa air ${fN(p.dewaterRem)} m³`,c:'#fb7185'}
+        ];
+        TOPICS[3].chart = {type:'bars',title:'Progres Pembersihan Lumpur & Unsuitable DAM 5 (m³)',unit:'m³',rows:[
+          {l:'Progres Mingguan',v:p.cleanupWeek,c:'#0891b2'},
+          {l:`Kumulatif Terangkat (${fN(m.clPct,1)}%)`,v:p.cleanupDone,c:'#0f766e'},
+          {l:`Sisa Belum Terangkat`,v:m.clRem,c:'#be123c'},
+          {l:'Total Target Rencana',v:p.cleanupTarget,c:'#6d28d9'}
+        ]};
+      }
+      if(TOPICS[5]){
+        TOPICS[5].kpis = [
+          {l:'Total Volume Zone C',v:fN(m.totVol),u:'m³',d:'Akumulasi DS + NS',c:'#10b981'},
+          {l:'Total Ritase Angkut',v:fN(m.totRit),u:'rit',d:`DS ${fN(m.dsRit)} + NS ${fN(m.nsRit)}`,c:'#38bdf8'},
+          {l:'Rata-rata m³/Ritase',v:fN(m.m3PerRit,2),u:'m³',d:`Rasio DS ${fN(m.dsPct,1)}% / NS ${fN(m.nsPct,1)}%`,c:'#a78bfa'},
+          {l:'Day Shift / Night Shift',v:fN(m.dsVol),u:'m³ DS',d:`NS ${fN(m.nsVol)} m³`,c:'#f59e0b'}
+        ];
+        TOPICS[5].met = [
+          {l:'Total ritase Day Shift (DS)',v:`${fN(m.dsRit)} ritase (Multiplier ${fN(m.dsMult,3)})`},
+          {l:'Volume Zone C Day Shift (DS)',v:`${fN(m.dsVol)} m³ (${fN(m.dsPct,2)}%)`},
+          {l:'Total ritase Night Shift (NS)',v:`${fN(m.nsRit)} ritase (Multiplier ${fN(m.nsMult,3)})`},
+          {l:'Volume Zone C Night Shift (NS)',v:`${fN(m.nsVol)} m³ (${fN(m.nsPct,2)}%)`},
+          {l:'Grand Total Ritase (DS + NS)',v:`${fN(m.totRit)} ritase`},
+          {l:'Grand Total Volume Zone C',v:`${fN(m.totVol)} m³`},
+          {l:'Rata-rata volume per ritase',v:`${fN(m.m3PerRit,2)} m³/ritase`}
+        ];
+        TOPICS[5].chart = {type:'bars',title:`Total Volume Zone C per Periode (${state.meta.matRange}, m³)`,unit:'m³',rows:m.monthRows};
+      }
+      if(TOPICS[6]){
+        TOPICS[6].kpis = [
+          {l:'Elevasi Awal',v:fN(m.elvWithDelta[0]?.elv||0,3),u:'mdpl',d:`Layer ${m.elvWithDelta[0]?.layer||'-'}`,c:'#38bdf8'},
+          {l:'Elevasi Terkini DAM 6',v:fN(m.lastDam6.elv,3),u:'mdpl',d:`Layer ${m.lastDam6.layer}`,c:'#10b981'},
+          {l:'Total Kenaikan DAM 6',v:'+'+fN(m.totalElvGain,3),u:'m',d:`${state.elvData.length} entri pemantauan`,c:'#a78bfa'},
+          {l:'Rata-rata Seluruh Baris',v:fN(m.avgAllElv,3),u:'mdpl',d:`DAM 6 saja: ${fN(m.avgDam6Elv,3)} mdpl`,c:'#f59e0b'}
+        ];
+        TOPICS[6].chart = {type:'bars',title:'Perkembangan Elevasi Timbunan (mdpl)',unit:'mdpl',rows:m.elvWithDelta.map((r,i)=>({l:`${r.date} (${/dam\s*5/i.test(r.loc)?'DAM 5':'DAM 6'})`,v:r.elv,c:['#0891b2','#0f766e','#6d28d9','#d97706','#f59e0b'][i%5]}))};
+      }
+    }
+
+    // 3. Re-render semua tab asli
+    if(typeof renderAllTabs === 'function') renderAllTabs();
+
+    // 4. Patch angka total dinamis di tabel & header yang semula hardcoded
+    const bsub = document.querySelector('.bsub');
+    if(bsub) bsub.innerHTML = `Daily Review Closure DAM 6A &amp; DAM 5 &bull; ${eH(state.meta.periode)} &bull; Tujuh Bukit`;
+    document.querySelectorAll('.heroLead .pill.a').forEach(el=>el.textContent = `PERIODE: ${state.meta.periode.toUpperCase()}`);
+    const tagDash = document.querySelector('#tab-dash .h2 .tag');
+    if(tagDash) tagDash.textContent = `KPI HARIAN ${state.meta.reportDate.toUpperCase()}`;
+    const tagMat = document.querySelector('#tab-mat .h2 .tag');
+    if(tagMat) tagMat.textContent = `SLIDE 11 • TOTAL ${fN(m.totVol)} M³`;
+    const tagElv = document.querySelector('#tab-elv .h2 .tag');
+    if(tagElv) tagElv.textContent = `LAYER 01 – ${m.lastDam6.layer.split('-').pop().trim()}`;
+
+    const matTots = document.querySelectorAll('#body-mat tr.tot');
+    if(matTots[0]) matTots[0].innerHTML = `<td colspan="3">TOTAL DAY SHIFT (DS)</td><td class="mono">${fN(m.dsRit)}</td><td class="mono">${fN(m.dsMult,3)}</td><td class="mono"><b>${fN(m.dsVol)} m&sup3;</b></td>`;
+    if(matTots[1]) matTots[1].innerHTML = `<td colspan="3">TOTAL NIGHT SHIFT (NS)</td><td class="mono">${fN(m.nsRit)}</td><td class="mono">${fN(m.nsMult,3)}</td><td class="mono"><b>${fN(m.nsVol)} m&sup3;</b></td>`;
+    if(matTots[2]) matTots[2].innerHTML = `<td colspan="3">GRAND TOTAL (DS + NS)</td><td class="mono">${fN(m.totRit)}</td><td class="mono">${fN(m.totMult,3)}</td><td class="mono"><b>${fN(m.totVol)} m&sup3;</b></td>`;
+
+    const elvTot = document.querySelector('#body-elv tr.tot');
+    if(elvTot) elvTot.innerHTML = `<td colspan="3">RATA-RATA (${state.elvData.length} BARIS) &bull; DAM 6: ${fN(m.avgDam6Elv,3)} mdpl</td><td class="mono">${fN(m.avgAllElv,3)} mdpl</td><td class="mono">+${fN(m.totalElvGain,3)} m (DAM 6)</td>`;
+
+    // Patch matriks kondisi DAM 6A / DAM 5
+    const condRows = document.querySelectorAll('#body-cond tbody tr');
+    if(condRows[0]) condRows[0].cells[1].innerHTML = `Material Loading (${fN(p.loadingDone)}/${fN(p.loadingTarget)} m³ = ${fN(m.loadPct,2)}%); Backfill (${fN(p.backfillDone)}/${fN(p.backfillTarget)} m³ = ${fN(m.bfPct,2)}%); Underdrainage <b>${fN(p.udDone)} m dari ${fN(p.udTarget)} m (${fN(m.udPct,2)}%)</b>.`;
+    if(condRows[1]) condRows[1].cells[1].innerHTML = `Backfill &amp; pemadatan Zone C, perimeter bund-walls, loading selective material, dan scraping after rain pada elevasi +${fN(p.dam6aElv,3)} mdpl / +${fN(p.dam6aElv2,3)} mdpl.`;
+    if(condRows[2]) condRows[2].cells[1].innerHTML = `Cleanup lumpur/unsuitable (${fN(p.cleanupDone)} dari ${fN(p.cleanupTarget)} m³ = ${fN(m.clPct,2)}%), dewatering DAM 5B (${fN(p.waterFrom,2)} → ${fN(p.waterTo,2)} m, sisa ${fN(p.dewaterRem)} m³), hujan ${fN(p.rainfall,1)} mm, elevasi +${fN(p.dam5Elv,3)} mdpl.`;
+
+    // Patch skematik SVG DAM 6A vs DAM 5
+    const v2Cond = document.getElementById('v2CondExtra');
+    if(v2Cond){
+      const b = v2Cond.querySelector('.v2Badge.warn');
+      if(b) b.textContent = `Δ ELEVASI: ${fN(m.deltaH,2)} m`;
+      const svgTxt = v2Cond.querySelectorAll('svg text');
+      svgTxt.forEach(t=>{
+        if(/DAM 6A:/.test(t.textContent)) t.textContent = `DAM 6A: +${fN(p.dam6aElv,3)} mdpl (Layer ${m.lastDam6.layer}: ${fN(m.lastDam6.elv,2)}m)`;
+        if(/DAM 5:/.test(t.textContent)) t.textContent = `DAM 5: +${fN(p.dam5Elv,3)} mdpl`;
+        if(/Mud Cleanup/.test(t.textContent)) t.textContent = `Mud Cleanup ${fN(m.clPct,2)}% & Dewatering`;
+        if(/ΔH|H =/.test(t.textContent)) t.textContent = `ΔH = ${fN(m.deltaH,2)} m`;
+      });
+    }
+
+    // 5. Override Simulator Lumpur DAM 5 secara dinamis
+    const baseRate = Math.max(1000, p.cleanupWeek || 18824);
+    window.updateMudSim = function(val){
+      const rate = Number(val) || baseRate;
+      const rem = m.clRem;
+      const baseW = rem / baseRate;
+      const newW = rem / rate;
+      const saved = baseW - newW;
+      const trips = Math.round((rate / 7) / (m.m3PerRit || 13.21));
+      const set = (id,tx)=>{ const el=document.getElementById(id); if(el) el.textContent=tx; };
+      set('mudRateVal', fN(rate)+' m³/minggu');
+      set('mudWeeksOut', fN(newW,1)+' Minggu');
+      set('mudSavedOut', saved>=0.05?'Lebih cepat '+fN(saved,1)+' minggu':(saved<=-0.05?'Lebih lambat '+fN(Math.abs(saved),1)+' minggu':'0,0 Minggu (Baseline)'));
+      set('mudTripsOut', trips+' rit/hari (Ø '+fN(m.m3PerRit,2)+' m³)');
+    };
+    const mudCard = document.getElementById('v2MudSim');
+    if(mudCard){
+      const bd = mudCard.querySelector('.v2Badge.bad');
+      if(bd) bd.textContent = `SISA: ${fN(m.clRem)} m³`;
+      const sl = document.getElementById('mudRateRange');
+      if(sl){ sl.min = Math.min(2000, baseRate); sl.max = Math.max(40000, baseRate*3); sl.value = baseRate; }
+      const fill = mudCard.querySelector('.v2Fill');
+      if(fill) fill.style.width = Math.min(100, m.clPct).toFixed(2)+'%';
+      window.updateMudSim(baseRate);
+    }
+
+    // 6. Render ringkasan Audit di modal
+    renderAudit(m);
+    const stTxt = document.getElementById('dsStatusTxt');
+    if(stTxt) stTxt.textContent = `Sinkronisasi aktif: ${state.meta.periode} • Zone C ${fN(m.totVol)} m³ • ${state.elvData.length} baris elevasi.`;
+  }
+
+  function renderAudit(m){
+    const box = document.getElementById('dsAuditOut'); if(!box) return;
+    box.innerHTML = `<div class="grid g4" style="margin-bottom:10px">
+      <div class="v2Stat"><span>Total Zone C (Hitung Baris)</span><b>${fN(m.totVol)} m³ (${fN(m.totRit)} rit)</b></div>
+      <div class="v2Stat"><span>Rasio Shift DS / NS</span><b>${fN(m.dsPct,1)}% / ${fN(m.nsPct,1)}%</b></div>
+      <div class="v2Stat"><span>Ø Volume / Ritase</span><b>${fN(m.m3PerRit,2)} m³/rit</b></div>
+      <div class="v2Stat"><span>Δ Elevasi DAM 6A – DAM 5</span><b>${fN(m.deltaH,2)} m</b></div>
+    </div>
+    <b style="font-size:12px;color:var(--cyan)">Hasil Pemeriksaan Konsistensi &amp; Analisis Otomatis:</b>
+    <ul class="cl" style="margin-top:8px">
+      ${m.audits.map(a=>`<li class="${a.lvl==='err'?'dsAuditErr':(a.lvl==='warn'?'dsAuditWarn':'dsAuditOk')}">${eH(a.msg)}</li>`).join('')}
+    </ul>`;
+  }
+
+  function fillForm(){
+    const pf = document.getElementById('dsProgFields');
+    if(pf){
+      const fields = [
+        ['meta.periode','Periode Laporan','text'],['meta.reportDate','Tanggal KPI Header','text'],
+        ['meta.matRange','Rentang Material Movement','text'],['prog.loadingDone','Loading DAM 6A Selesai (m³)','number'],
+        ['prog.loadingTarget','Loading DAM 6A Target (m³)','number'],['prog.loadingWeek','Loading Minggu Ini (m³)','number'],
+        ['prog.udDone','Underdrainage Selesai (m)','number'],['prog.udTarget','Underdrainage Target (m)','number'],
+        ['prog.udWeek','Underdrainage Minggu Ini (m)','number'],['prog.backfillDone','Backfill & Compact Selesai (m³)','number'],
+        ['prog.backfillTarget','Backfill & Compact Target (m³)','number'],['prog.backfillWeek','Backfill Minggu Ini (m³)','number'],
+        ['prog.cleanupDone','Cleanup DAM 5 Selesai (m³)','number'],['prog.cleanupTarget','Cleanup DAM 5 Target (m³)','number'],
+        ['prog.cleanupWeek','Cleanup Minggu Ini (m³)','number'],['prog.dewaterWeek','Dewatering DAM 5B (m³/mgg)','number'],
+        ['prog.dewaterRem','Sisa Air DAM 5B (m³)','number'],['prog.waterFrom','Level Air Awal (m)','number'],
+        ['prog.waterTo','Level Air Akhir (m)','number'],['prog.rainfall','Akumulasi Hujan (mm)','number'],
+        ['prog.dam6aElv','Elevasi DAM 6A Utama (mdpl)','number'],['prog.dam6aElv2','Elevasi DAM 6A Sekunder (mdpl)','number'],
+        ['prog.dam5Elv','Elevasi DAM 5 (mdpl)','number'],['prog.reportedGrandTotal','Total Tertulis PDF (m³)','number'],
+        ['prog.reportedMonthlyAvg','Avg Elevasi Tertulis PDF (mdpl)','number']
+      ];
+      pf.innerHTML = fields.map(([path,lbl,tp])=>{
+        const [g,k] = path.split('.');
+        return `<div class="dsField"><label>${eH(lbl)}</label><input type="${tp}" step="any" data-path="${path}" value="${eH(state[g][k])}"></div>`;
+      }).join('');
+    }
+    const drawMat = (shift, elId) => {
+      const arr = shift==='DS'?state.matDs:state.matNs;
+      const tbl = document.getElementById(elId); if(!tbl) return;
+      tbl.innerHTML = `<thead><tr><th>Periode</th><th>Loading</th><th>Dumping</th><th>Ritase</th><th>Multiplier</th><th>Volume (m³)</th><th>Material</th><th></th></tr></thead>
+      <tbody>${arr.map((r,i)=>`<tr>
+        <td><input data-m="${shift}:${i}:date" value="${eH(r.date)}"></td>
+        <td><input data-m="${shift}:${i}:load" value="${eH(r.load)}"></td>
+        <td><input data-m="${shift}:${i}:dump" value="${eH(r.dump)}"></td>
+        <td><input type="number" data-m="${shift}:${i}:ritase" value="${r.ritase}"></td>
+        <td><input type="number" step="0.001" data-m="${shift}:${i}:mult" value="${r.mult}"></td>
+        <td><input type="number" data-m="${shift}:${i}:vol" value="${r.vol}"></td>
+        <td><input data-m="${shift}:${i}:mat" value="${eH(r.mat)}"></td>
+        <td><button class="tbtn" type="button" onclick="HLP_SYNC.delMatRow('${shift}',${i})">&#10005;</button></td>
+      </tr>`).join('')}</tbody>`;
+    };
+    drawMat('DS','dsTblDS'); drawMat('NS','dsTblNS');
+
+    const et = document.getElementById('dsTblElv');
+    if(et){
+      et.innerHTML = `<thead><tr><th>Tanggal Uji</th><th>Layer</th><th>Lokasi</th><th>Elevasi (mdpl)</th><th></th></tr></thead>
+      <tbody>${state.elvData.map((r,i)=>`<tr>
+        <td><input data-e="${i}:date" value="${eH(r.date)}"></td>
+        <td><input data-e="${i}:layer" value="${eH(r.layer)}"></td>
+        <td><input data-e="${i}:loc" value="${eH(r.loc)}"></td>
+        <td><input type="number" step="0.001" data-e="${i}:elv" value="${r.elv}"></td>
+        <td><button class="tbtn" type="button" onclick="HLP_SYNC.delElvRow(${i})">&#10005;</button></td>
+      </tr>`).join('')}</tbody>`;
+    }
+    const risEl=document.getElementById('dsNarRis'), srEl=document.getElementById('dsNarSaran'), ksEl=document.getElementById('dsNarKes');
+    if(risEl) risEl.value = state.nar?.ris || '';
+    if(srEl) srEl.value = state.nar?.saran || '';
+    if(ksEl) ksEl.value = state.nar?.kes || '';
+    renderAudit(computeMetrics(state));
+  }
+
+  function readForm(){
+    const next = clone(state);
+    document.querySelectorAll('#dsProgFields input[data-path]').forEach(inp=>{
+      const [g,k] = inp.dataset.path.split('.');
+      next[g][k] = inp.type==='number' ? num(inp.value) : inp.value.trim();
+    });
+    document.querySelectorAll('#dsTblDS input[data-m], #dsTblNS input[data-m]').forEach(inp=>{
+      const [sh,idx,k] = inp.dataset.m.split(':');
+      const arr = sh==='DS'?next.matDs:next.matNs;
+      if(arr[idx]) arr[idx][k] = ['ritase','mult','vol'].includes(k) ? num(inp.value) : inp.value.trim();
+    });
+    document.querySelectorAll('#dsTblElv input[data-e]').forEach(inp=>{
+      const [idx,k] = inp.dataset.e.split(':');
+      if(next.elvData[idx]) next.elvData[idx][k] = k==='elv' ? num(inp.value) : inp.value.trim();
+    });
+    next.nar = {
+      ris: document.getElementById('dsNarRis')?.value || '',
+      saran: document.getElementById('dsNarSaran')?.value || '',
+      kes: document.getElementById('dsNarKes')?.value || ''
+    };
+    return next;
+  }
+
+  function downloadFile(name, content, mime){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content],{type:mime}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  window.HLP_SYNC = {
+    open(tabName){ const ov=document.getElementById('dsOv'); ov.classList.add('on'); ov.setAttribute('aria-hidden','false'); fillForm(); if(tabName) this.tab(tabName); },
+    close(){ const ov=document.getElementById('dsOv'); ov.classList.remove('on'); ov.setAttribute('aria-hidden','true'); },
+    tab(name){
+      document.querySelectorAll('#dsOv .dsTab').forEach(b=>b.classList.toggle('on',b.dataset.ds===name));
+      document.querySelectorAll('#dsOv .dsPane').forEach(p=>p.classList.toggle('on',p.id==='dsPane-'+name));
+      if(name==='audit') renderAudit(computeMetrics(readForm()));
+    },
+    loadPreset(key){
+      if(!PRESETS[key]) return;
+      applyState(clone(PRESETS[key]), true); fillForm();
+      if(typeof toast==='function') toast(`Preset ${PRESETS[key].meta.periode} dimuat & disinkronkan!`);
+    },
+    addMatRow(shift){
+      const next = readForm();
+      (shift==='DS'?next.matDs:next.matNs).push({date:'Periode Baru',shift,load:'EXT PAD C STAGE 1',dump:'DAM 5&6',ritase:0,mult:1,vol:0,mat:'ZONE C'});
+      state = next; fillForm();
+    },
+    delMatRow(shift, i){ const next=readForm(); (shift==='DS'?next.matDs:next.matNs).splice(i,1); state=next; fillForm(); },
+    addElvRow(){ const next=readForm(); next.elvData.push({date:'Tanggal Baru',layer:'87 - 90',loc:'Heap Leach PAD C Ext. Stage 1 / DAM 6',elv:42.5}); state=next; fillForm(); },
+    delElvRow(i){ const next=readForm(); next.elvData.splice(i,1); state=next; fillForm(); },
+    applyFromForm(){
+      applyState(readForm(), true);
+      if(typeof toast==='function') toast('Seluruh tab, grafik, tabel, simulator & Chatbot berhasil disinkronkan!');
+    },
+    resetStorage(){
+      if(!confirm('Hapus data tersimpan lokal & kembalikan ke preset 11–17 Des 2026?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      applyState(clone(PRESETS.des17), false); fillForm();
+      if(typeof toast==='function') toast('Kembali ke preset 11–17 Des 2026.');
+    },
+    exportJSON(){
+      downloadFile(`HLP_Dataset_${state.meta.reportDate.replace(/\s+/g,'_')}.json`, JSON.stringify(readForm(),null,2), 'application/json');
+      if(typeof toast==='function') toast('Dataset JSON berhasil diekspor.');
+    },
+    exportCSV(kind){
+      const st = readForm(), m = computeMetrics(st);
+      let rows = [];
+      if(kind==='mat'){
+        rows = [['date','shift','load','dump','ritase','mult','vol','mat']];
+        st.matDs.concat(st.matNs).forEach(r=>rows.push([r.date,r.shift,r.load,r.dump,r.ritase,r.mult,r.vol,r.mat]));
+      } else if(kind==='elv'){
+        rows = [['date','layer','loc','elv']];
+        st.elvData.forEach(r=>rows.push([r.date,r.layer,r.loc,r.elv]));
+      } else {
+        rows = [['parameter','nilai']];
+        Object.keys(st.meta).forEach(k=>rows.push(['meta.'+k, st.meta[k]]));
+        Object.keys(st.prog).forEach(k=>rows.push(['prog.'+k, st.prog[k]]));
+        rows.push(['calc.zonec_total',m.totVol],['calc.zonec_ritase',m.totRit],['calc.underdrain_pct',m.udPct.toFixed(2)],['calc.cleanup_pct',m.clPct.toFixed(2)]);
+      }
+      const csv = '\ufeff' + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+      downloadFile(`HLP_${kind}_${st.meta.reportDate.replace(/\s+/g,'_')}.csv`, csv, 'text/csv;charset=utf-8');
+      if(typeof toast==='function') toast(`CSV (${kind}) berhasil diekspor.`);
+    },
+    exportAnalysisWord(){
+      const st = readForm(), m = computeMetrics(st);
+      const html = `<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial;font-size:11pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px}th{background:#0f766e;color:#fff}</style></head><body>
+        <h2>Laporan Analisis &amp; Audit Data HLP — ${eH(st.meta.periode)}</h2>
+        <table><tr><th>Indikator</th><th>Nilai Terhitung</th></tr>
+        <tr><td>Zone C DS / NS / Total</td><td>${fN(m.dsVol)} / ${fN(m.nsVol)} / <b>${fN(m.totVol)} m³</b> (${fN(m.totRit)} rit)</td></tr>
+        <tr><td>Underdrainage</td><td>${fN(st.prog.udDone)} / ${fN(st.prog.udTarget)} m (${fN(m.udPct,2)}%)</td></tr>
+        <tr><td>Backfilling &amp; Compaction</td><td>${fN(st.prog.backfillDone)} / ${fN(st.prog.backfillTarget)} m³ (${fN(m.bfPct,2)}%)</td></tr>
+        <tr><td>Cleanup Lumpur DAM 5</td><td>${fN(st.prog.cleanupDone)} / ${fN(st.prog.cleanupTarget)} m³ (${fN(m.clPct,2)}%)</td></tr>
+        <tr><td>Elevasi DAM 6A / DAM 5</td><td>+${fN(st.prog.dam6aElv,3)} / +${fN(st.prog.dam5Elv,3)} mdpl (ΔH ${fN(m.deltaH,2)} m)</td></tr></table>
+        <h3>Temuan Audit Otomatis</h3><ul>${m.audits.map(a=>`<li>${eH(a.msg)}</li>`).join('')}</ul></body></html>`;
+      downloadFile(`HLP_Audit_Analisis_${st.meta.reportDate.replace(/\s+/g,'_')}.doc`, '\ufeff'+html, 'application/msword;charset=utf-8');
+    },
+    importFile(input){
+      const f = input.files?.[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = ()=>{ document.getElementById('dsIoText').value = String(r.result||''); this.importRaw(String(r.result||''), f.name); };
+      r.readAsText(f); input.value = '';
+    },
+    importTextarea(){ this.importRaw(document.getElementById('dsIoText').value, 'Input Teks'); },
+    importRaw(raw, srcName){
+      const txt = String(raw||'').trim(); if(!txt) return;
+      try{
+        if(txt.startsWith('{')){
+          const j = JSON.parse(txt);
+          if(j.prog && j.matDs && j.matNs && j.elvData){
+            applyState(j, true); fillForm();
+            if(typeof toast==='function') toast(`Dataset JSON dari ${srcName} berhasil diimpor!`);
+            return;
+          }
+        }
+        // Parse CSV (material movement / elevasi / ringkasan)
+        const lines = txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(Boolean);
+        if(lines.length < 2) throw new Error('Baris CSV terlalu sedikit');
+        const delim = lines[0].includes(';') ? ';' : (lines[0].includes('\t') ? '\t' : ',');
+        const parseLine = l => l.split(delim).map(c=>c.trim().replace(/^"|"$/g,'').replace(/""/g,'"'));
+        const hdr = parseLine(lines[0]).map(h=>h.toLowerCase());
+        const next = readForm();
+        if(hdr.includes('ritase') && hdr.includes('vol')){
+          const ds=[], ns=[];
+          lines.slice(1).forEach(l=>{
+            const c = parseLine(l), o={}; hdr.forEach((h,i)=>o[h]=c[i]||'');
+            const row = {date:o.date,shift:(o.shift||'DS').toUpperCase(),load:o.load,dump:o.dump,ritase:num(o.ritase),mult:num(o.mult),vol:num(o.vol),mat:o.mat||'ZONE C'};
+            (row.shift==='NS'?ns:ds).push(row);
+          });
+          if(ds.length) next.matDs = ds; if(ns.length) next.matNs = ns;
+        } else if(hdr.includes('layer') && hdr.includes('elv')){
+          next.elvData = lines.slice(1).map(l=>{ const c=parseLine(l),o={}; hdr.forEach((h,i)=>o[h]=c[i]||''); return {date:o.date,layer:o.layer,loc:o.loc,elv:num(o.elv)}; });
+        } else if(hdr.includes('parameter') && hdr.includes('nilai')){
+          lines.slice(1).forEach(l=>{ const [k,v]=parseLine(l); if(k && k.startsWith('meta.')) next.meta[k.slice(5)]=v; if(k && k.startsWith('prog.')) next.prog[k.slice(5)]=num(v); });
+        } else {
+          throw new Error('Header CSV tidak cocok dengan format mat / elv / summary.');
+        }
+        applyState(next, true); fillForm();
+        if(typeof toast==='function') toast(`CSV dari ${srcName} berhasil diimpor & disinkronkan!`);
+      }catch(err){
+        alert('Gagal impor data: ' + err.message);
+      }
+    }
+  };
+
+  // Tambahkan tombol Data Sync ke header (sebelah Master Import)
+  function injectBtn(){
+    const mi = document.getElementById('btnMasterImport');
+    if(!mi || document.getElementById('btnDataSync')) return;
+    const b = document.createElement('button');
+    b.id = 'btnDataSync'; b.type = 'button'; b.className = 'tbtn';
+    b.innerHTML = '&#9881; Data Sync &amp; Editor';
+    b.onclick = () => window.HLP_SYNC.open('prog');
+    mi.parentNode.insertBefore(b, mi.nextSibling);
+  }
+
+  function boot(){ injectBtn(); applyState(state, false); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 50);
 })();
 </script>
 
